@@ -95,13 +95,14 @@ function turn(dx, dy) {
   stage.goal.pol = clamp(stage.goal.pol - dy * 0.26, 2, 84);
 }
 $('#move').addEventListener('click', () => { moving = view === 'top' ? false : !moving; if (view === 'top') setView('orbit'); if (moving && view === 'follow') setView('orbit'); howTo(); });
-canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]); pinch = null; canvas.classList.add('held'); });
+const grip = () => { const [p, q] = [...touches.values()]; return { mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], gap: Math.hypot(p[0] - q[0], p[1] - q[1]) }; };
+canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]); pinch = touches.size === 2 ? grip() : null; canvas.classList.add('held'); });
 for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, (e) => { touches.delete(e.pointerId); pinch = null; canvas.classList.remove('held'); drags += 1; howTo(); });
 canvas.addEventListener('pointermove', (e) => {
   const last = touches.get(e.pointerId); if (!last) return; const now = [e.clientX, e.clientY]; touches.set(e.pointerId, now);
   if (touches.size === 2) {
-    const [p, q] = [...touches.values()], next = { mid: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], gap: Math.hypot(p[0] - q[0], p[1] - q[1]) };
-    if (pinch) { slide(pinch.mid, next.mid); zoom(pinch.gap / next.gap, null); } pinch = next; return;
+    const next = grip(); if (pinch) { slide(pinch.mid, next.mid); zoom(pinch.gap / next.gap, null); }
+    pinch = next; return;
   }
   if (moving || view === 'top' || e.buttons === 2 || e.buttons === 4 || e.shiftKey) slide(last, now); else turn(now[0] - last[0], now[1] - last[1]);
 });

@@ -1,40 +1,40 @@
 {
-  "run_id": "0d9974ec031b51dc",
-  "created_utc": "2026-10-31T20:18:54+00:00",
-  "model_sha256": "0e2b3ae511f8b47020abcb041bc7a7c1619db4d6162623c788fa074e08d20ded",
+  "run_id": "6faade15c2f6a3cd",
+  "created_utc": "2026-12-31T01:12:50+00:00",
+  "model_sha256": "c2d1dd4617eb1d80d5b4304dfbf544a71d261adbe542cbbdaa2133c5e8e6c7d2",
   "inputs": {
     "batch_summary": {
       "path": "results/batch_summary.json",
-      "sha256": "b0b052e17ff4ada4ec91c512cf93f8bb57654c1d90cc0bafd90690aeeb0d7810"
+      "sha256": "5f5c214c422cd8ae2e5f178919715c31d05d34125764405d687a3be26a5bb09f"
     },
     "wheel_slip": {
       "path": "results/single_trial_wheel_slip.json",
-      "sha256": "4869997be8d2a63b18b6011f63e4bfee39f40e1a16b58a188e18a4d3955a9922"
+      "sha256": "1a82a374cc7e606a4041b994a8660e6f57a0416f073c62fea13de9af477f4b1b"
     },
     "camera_failure": {
       "path": "results/single_trial_camera_failure.json",
-      "sha256": "271f2a659623df2e89cee6df247a7843561630af469945f3a142227966e4b49b"
+      "sha256": "19ea14f3a2003356eaf464460f9a238d75cc5581d491944137ac5a72da6892a4"
     },
     "protocol": {
       "path": "results/protocol.json",
-      "sha256": "878a9e286cca86b1eb6ef7ba2c9de6c9497ab7d699b4dfb13022ab71537c369b"
+      "sha256": "43b72fd51032f1438bac3592f1be5f2a97af08f37e06e85bc06578a01f7747cf"
     },
     "model": {
       "path": "models/confidence_net.pth",
-      "sha256": "0e2b3ae511f8b47020abcb041bc7a7c1619db4d6162623c788fa074e08d20ded"
+      "sha256": "c2d1dd4617eb1d80d5b4304dfbf544a71d261adbe542cbbdaa2133c5e8e6c7d2"
     }
   },
   "figures": {
     "figures/fig_training_curves.png": "9f510fe6f564683db7302099de6e5c173135523453176b6914c2b78cb5b44092",
-    "figures/fig_training_curves.pdf": "3058de2d3770bca84dbf620bef1c142a0c86c9fc844076f891575e74e3ecfae6",
+    "figures/fig_training_curves.pdf": "988aa649cad7db1d3083d869b3a57868cf8146cd750925037a8d0e93bcec2f3a",
     "figures/fig_rmse_comparison.png": "4f9a9edba659916cbf14f4d6845b85a96390c6661e021edf8ae11362d106cc3c",
-    "figures/fig_rmse_comparison.pdf": "aaec9cd01783e33f876ba350b2fa3253e80ed5b43fabec3e11886023d639d7b1",
+    "figures/fig_rmse_comparison.pdf": "1a6e673c8128c9a2bccb55be35d64a40b9c8bcec616ff35a0e7124eec910d426",
     "figures/fig_wheel_slip_error.png": "ae978964f1ccbcd07a14875b72878bdf545a4da1f5ad6b0b837decb9a6fa141c",
-    "figures/fig_wheel_slip_error.pdf": "4afa1ee62890880ae18c8246d49d7d26427f5cd216ac7850b2d75f1f66bd912e",
+    "figures/fig_wheel_slip_error.pdf": "29f5fada82a7a5e4cad9672a3b9486b6ade4a941ec92d0d8730336f17a111016",
     "figures/fig_camera_failure_error.png": "db58e16401e96abd3c1a9b4e15bbcae13d462d0967539fdd9e78895e7f04ea13",
-    "figures/fig_camera_failure_error.pdf": "57f0e494c0d09e7ca8b547738e8889dbf224982b64fb31ceef22b693368a8534",
-    "figures/fig_camera_failure_confidence.png": "cb7c56cf420268debb3de045d87974a20a24c46c6a9806afdb0f3959f2ab7f54",
-    "figures/fig_camera_failure_confidence.pdf": "5c8614ac9ee25750b9abce46414d0ee53fb6b472710e133eb18406f38e845864"
+    "figures/fig_camera_failure_error.pdf": "a2f6ce798acf1854ff5fbf3b722670e64fc59bce6dbfcc556f3da32ea5ff8ba9",
+    "figures/fig_camera_failure_confidence.png": "f4a7458bd531819b9630373db370a4eb40c789e69cdff1b2a320845ced5248e2",
+    "figures/fig_camera_failure_confidence.pdf": "58a8dc552c3bcf8793e41ac82c89c0e10d0740674b7a596ec55202d005c9ae32"
   },
   "illustrative_seeds": {
     "wheel_slip": 42,

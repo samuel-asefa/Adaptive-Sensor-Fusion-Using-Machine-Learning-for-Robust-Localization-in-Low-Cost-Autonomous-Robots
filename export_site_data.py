@@ -153,13 +153,13 @@ def main():
     cloud = z["severe"][:CLOUD_TRIALS, idx].astype("<i2")
     (SITE / "data" / "cloud.bin").write_bytes(np.transpose(cloud, (1, 2, 0, 3)).tobytes())
 
-    table = {sc: {m: {"mean": round(100 * v["pos_rmse_m"]["mean"], 2), "lo": round(100 * v["pos_rmse_m"]["ci95_low"], 2),
-                      "hi": round(100 * v["pos_rmse_m"]["ci95_high"], 2), "peak": round(100 * v["mean_trial_peak_m"], 1),
+    table = {sc: {m: {"mean": round(100 * v["pos_rmse_m"]["mean"], 5), "lo": round(100 * v["pos_rmse_m"]["ci95_low"], 5),
+                      "hi": round(100 * v["pos_rmse_m"]["ci95_high"], 5), "peak": round(100 * v["mean_trial_peak_m"], 1),
                       "nees": None if v["mean_position_nees"] is None else round(v["mean_position_nees"], 1)}
                   for m, v in by.items()} for sc, by in summary["scenarios"].items()}
-    pairs = {sc: {k: {"diff": round(100 * c["mean_difference"], 2), "lo": round(100 * c["ci95_difference"][0], 2),
-                      "hi": round(100 * c["ci95_difference"][1], 2), "wins": round(100 * c["fraction_first_lower"], 1),
-                          "clear": bool(all(c[t]["holm_adjusted"]["log10_p"] < np.log10(0.05) for t in ("paired_t", "wilcoxon_signed_rank")))}
+    pairs = {sc: {k: {"diff": round(100 * c["mean_difference"], 5), "lo": round(100 * c["ci95_difference"][0], 5),
+                      "hi": round(100 * c["ci95_difference"][1], 5), "wins": round(100 * c["fraction_first_lower"], 1),
+                      "clear": bool(all(c[t]["holm_adjusted"]["log10_p"] < np.log10(0.05) for t in ("paired_t", "wilcoxon_signed_rank")))}
                   for k, c in s["comparisons"].items()} for sc, s in stats["scenarios"].items()}
     explanation = json.loads((res / "explanation.json").read_text())
     (SITE / "data" / "results.json").write_text(json.dumps({

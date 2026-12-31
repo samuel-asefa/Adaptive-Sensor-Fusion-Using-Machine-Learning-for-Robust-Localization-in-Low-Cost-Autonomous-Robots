@@ -18,7 +18,7 @@ test('claims in the copy still hold', () => {
   const { swap, trust, loop, pairs } = results;
   const [old, now] = [swap.severe.ml_adaptive, swap.severe.filter_trained];
   assert.ok((old.none - old.imu) / (old.none - now.none) > 0.5, 'gyro setting explains most of the difference');
-  assert.ok(Math.max(...trust.filter_trained.camera_sigma_cm.map((p) => Math.abs(p.median - p.true))) < 1.3, 'camera rule recovered to about a centimetre');
+  assert.ok(Math.max(...trust.filter_trained.camera_sigma_cm.map((p) => Math.abs(p.median - p.true))) < 1.3, 'camera rule recovered to about a centimeter');
   assert.ok(trust.filter_trained.sonar_false > 5 * trust.filter_trained.sonar_clean, 'false echoes are discounted');
   assert.ok(results.table.severe.ml_adaptive.mean > results.table.severe.ekf.mean, 'first network is worse than none');
   assert.equal(pairs.camera_failure.filter_trained_minus_ekf.clear, false, 'no clear winner without a camera');
