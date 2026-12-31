@@ -1,0 +1,8 @@
+{
+    "test_mse": 0.005431716330349445,
+    "test_mae_overall": 0.03381172567605972,
+    "test_mae_encoder": 0.0236219372600317,
+    "test_mae_imu": 0.025686725974082947,
+    "test_mae_ultrasonic": 0.03174523264169693,
+    "test_mae_camera": 0.05419296398758888
+}

@@ -1,0 +1,82 @@
+{
+  "timed_region": "one call of estimator.step(measurement): EKF prediction, feature extraction and confidence-network inference (ML method only), and all measurement updates; excludes simulation, metric computation, plotting, and file I/O",
+  "clock": "time.perf_counter_ns",
+  "torch_threads": 1,
+  "warmup_episodes": 2,
+  "timed_episodes": 20,
+  "methods": {
+    "dead_reckoning": {
+      "n_steps": 6000,
+      "mean_us": 1.8864826666666668,
+      "median_us": 1.833,
+      "p05_us": 1.75,
+      "p95_us": 2.292,
+      "p99_us": 2.458,
+      "sd_us": 0.20535681695510835
+    },
+    "ekf": {
+      "n_steps": 6000,
+      "mean_us": 76.75137016666667,
+      "median_us": 72.084,
+      "p05_us": 53.292,
+      "p95_us": 95.833,
+      "p99_us": 119.75208000000005,
+      "sd_us": 14.488285248666172
+    },
+    "adaptive_ekf": {
+      "n_steps": 6000,
+      "mean_us": 88.60955883333334,
+      "median_us": 82.959,
+      "p05_us": 61.70895,
+      "p95_us": 112.00210000000001,
+      "p99_us": 135.30450000000027,
+      "sd_us": 17.28224024678311
+    },
+    "ml_adaptive": {
+      "n_steps": 6000,
+      "mean_us": 138.78557716666666,
+      "median_us": 133.417,
+      "p05_us": 111.5,
+      "p95_us": 165.79410000000001,
+      "p99_us": 225.84009000000015,
+      "sd_us": 23.727158709928155
+    },
+    "ekf_gated": {
+      "n_steps": 6000,
+      "mean_us": 71.63851583333334,
+      "median_us": 69.208,
+      "p05_us": 51.208,
+      "p95_us": 95.875,
+      "p99_us": 115.00416000000008,
+      "sd_us": 16.370076173058408
+    }
+  },
+  "run_id": "0d9974ec031b51dc",
+  "protocol_version": "2026-10-31.1",
+  "mode": "full",
+  "scenario": "severe",
+  "seeds": [
+    40000000,
+    40000021
+  ],
+  "environment": {
+    "python": "3.11.9",
+    "implementation": "CPython",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M4 Max",
+    "logical_cpus": 16,
+    "packages": {
+      "numpy": "2.4.0",
+      "scipy": "1.16.3",
+      "torch": "2.10.0",
+      "matplotlib": "3.10.8",
+      "seaborn": "0.13.2",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "tqdm": "4.67.1",
+      "pytest": "9.0.2"
+    }
+  },
+  "caveat": "Python/NumPy/PyTorch timings on this workstation; they do not establish embedded-hardware performance"
+}

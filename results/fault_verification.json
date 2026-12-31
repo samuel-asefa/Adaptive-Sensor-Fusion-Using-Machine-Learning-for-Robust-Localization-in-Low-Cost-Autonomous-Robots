@@ -1,0 +1,143 @@
+{
+  "run_id": "0d9974ec031b51dc",
+  "protocol_version": "2026-10-31.1",
+  "mode": "full",
+  "scenarios": {
+    "camera_failure": {
+      "camera_failure": {
+        "window_s": [
+          5.0,
+          12.0
+        ],
+        "n_episodes": 100,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 1.0,
+        "mechanism_mean_outside_window": 0.0,
+        "mechanism": "fraction of steps with no valid camera fix"
+      }
+    },
+    "heldout_mixed": {
+      "imu_drift": {
+        "window_s": [
+          7.0,
+          12.0
+        ],
+        "n_episodes": 100,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 1.0,
+        "mechanism_mean_outside_window": 0.09850000000000002,
+        "mechanism": "fraction of steps with the gyro drift random walk active"
+      },
+      "ultrasonic_fault": {
+        "window_s": [
+          3.0,
+          8.0
+        ],
+        "n_episodes": 100,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 0.6,
+        "mechanism_mean_outside_window": 0.12000000000000002,
+        "mechanism": "per-step reflection probability"
+      }
+    },
+    "imu_drift": {
+      "imu_drift": {
+        "window_s": [
+          4.0,
+          12.0
+        ],
+        "n_episodes": 100,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 1.0,
+        "mechanism_mean_outside_window": 0.0,
+        "mechanism": "fraction of steps with the gyro drift random walk active"
+      }
+    },
+    "moderate": {
+      "wheel_slip": {
+        "window_s": [
+          4.0,
+          7.0
+        ],
+        "n_episodes": 500,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 0.25,
+        "mechanism_mean_outside_window": 0.08,
+        "mechanism": "per-step slip-event probability",
+        "slip_fraction_mean_in_window": 0.10834975628473441,
+        "slip_fraction_mean_outside_window": 0.053410487005910966
+      }
+    },
+    "normal": {},
+    "severe": {
+      "wheel_slip": {
+        "window_s": [
+          3.0,
+          7.0
+        ],
+        "n_episodes": 500,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 0.25,
+        "mechanism_mean_outside_window": 0.2,
+        "mechanism": "per-step slip-event probability",
+        "slip_fraction_mean_in_window": 0.10891561812701565,
+        "slip_fraction_mean_outside_window": 0.09597411059319595
+      },
+      "imu_drift": {
+        "window_s": [
+          5.0,
+          9.0
+        ],
+        "n_episodes": 500,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 1.0,
+        "mechanism_mean_outside_window": 0.3515272727272727,
+        "mechanism": "fraction of steps with the gyro drift random walk active"
+      },
+      "camera_failure": {
+        "window_s": [
+          8.0,
+          12.0
+        ],
+        "n_episodes": 500,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 1.0,
+        "mechanism_mean_outside_window": 0.08896363636363637,
+        "mechanism": "fraction of steps with no valid camera fix"
+      }
+    },
+    "wheel_slip": {
+      "wheel_slip": {
+        "window_s": [
+          5.0,
+          10.0
+        ],
+        "n_episodes": 100,
+        "all_active_step_counts_match": true,
+        "all_first_active_at_window_start_plus_dt": true,
+        "all_last_active_at_window_end": true,
+        "mechanism_mean_in_window": 0.25,
+        "mechanism_mean_outside_window": 0.019999999999999993,
+        "mechanism": "per-step slip-event probability",
+        "slip_fraction_mean_in_window": 0.1093329091726439,
+        "slip_fraction_mean_outside_window": 0.01910744639214933
+      }
+    }
+  }
+}

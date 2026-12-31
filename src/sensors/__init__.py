@@ -1,4 +1,3 @@
-"""Sensors package."""
 from .encoder import WheelEncoder, EncoderMeasurement
 from .imu import IMUSensor, IMUMeasurement
 from .ultrasonic import UltrasonicSensor, UltrasonicMeasurement

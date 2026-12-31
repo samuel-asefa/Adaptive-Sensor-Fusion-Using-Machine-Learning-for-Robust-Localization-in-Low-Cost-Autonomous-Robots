@@ -1,0 +1,22 @@
+@font-face { font-family: Gabarito; src: url(../fonts/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #11201b; --ink-2: #44544d; --ink-3: #66756e; --line: #d9e0dc; --fill: #eef2f0; --sheet: #fff; --mat: #0c4a3a;
+  --dead: #97a39e; --ekf: #2f86e0; --adaptive: #0d6e5f; --graded: #e9a514; --tuned: #7a5b34; --steered: #ea4517; --on: #17845f;
+  --pad: max(5vw, 20px); --display: Gabarito, "Avenir Next", system-ui, sans-serif; --text: Figtree, "Avenir Next", system-ui, sans-serif; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--ink); font: 450 18px/1.55 var(--text); -webkit-font-smoothing: antialiased; background: #fff; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.03; letter-spacing: -.022em; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; border-radius: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--ink); color: #fff; font-weight: 650; font-size: 16.5px; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .2s, color .4s, transform .2s var(--ease); }
+.btn:hover { background: var(--mat); } .btn:active { transform: scale(.97); }
+.btn.big { min-height: 60px; padding: 0 30px; font-size: 19px; border-radius: 17px; }
+.dot { display: inline-block; width: .72em; height: .72em; border-radius: 50%; background: var(--c); flex: none; }
+.dead_reckoning { --c: var(--dead); } .ekf { --c: var(--ekf); } .adaptive_ekf { --c: var(--adaptive); } .ml_adaptive { --c: var(--graded); } .ekf_tuned { --c: var(--tuned); } .filter_trained { --c: var(--steered); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }

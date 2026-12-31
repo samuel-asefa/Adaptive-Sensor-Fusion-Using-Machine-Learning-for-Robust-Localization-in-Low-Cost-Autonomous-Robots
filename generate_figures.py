@@ -1,18 +1,31 @@
-"""
-Generates all figures for the research paper based on saved simulation results.
-"""
+import argparse
 import json
-import torch
+import sys
+import time
 from pathlib import Path
-import matplotlib.pyplot as plt
+
+sys.dont_write_bytecode = True
 
 from src.evaluation.visualizer import (
-    plot_rmse_bar_chart, 
-    plot_error_over_time, 
-    plot_confidences, 
-    plot_training_curves, 
-    plot_boxplot_stats
+    plot_rmse_bar_chart,
+    plot_error_over_time,
+    plot_confidences,
+    plot_training_curves,
 )
+from src.ml.model_io import load_bundle
+from src.provenance import sha256_file, utc_now
+
+FIGURES = (
+    "fig_training_curves",
+    "fig_rmse_comparison",
+    "fig_wheel_slip_error",
+    "fig_camera_failure_error",
+    "fig_camera_failure_confidence",
+)
+
+
+class StaleOrMissingInput(RuntimeError):
+    pass
 
 
 def load_json(filepath):
@@ -20,86 +33,121 @@ def load_json(filepath):
         return json.load(f)
 
 
-def generate_all_figures():
-    results_dir = Path("results")
-    models_dir = Path("models")
-    
-    if not results_dir.exists():
-        print(f"Error: {results_dir} not found. Run simulation first.")
-        return
-        
+def _windows(trial: dict) -> list:
+    return [tuple(w) for w in trial["fault_windows_s"].values() if w is not None]
+
+
+def _require(path: Path) -> Path:
+    if not path.exists():
+        raise StaleOrMissingInput(f"required input missing: {path}")
+    return path
+
+
+def generate_all_figures(results_dir="results", model_path="models/confidence_net.pth", figures_dir="figures",
+                         allow_smoke=False):
+    results_dir, model_path, figures_dir = Path(results_dir), Path(model_path), Path(figures_dir)
+    protocol = load_json(_require(results_dir / "protocol.json"))
+    run_id = protocol["run_id"]
+    if protocol["protocol"]["mode"] != "full" and not allow_smoke:
+        raise StaleOrMissingInput(f"{results_dir} holds a '{protocol['protocol']['mode']}' run; figures require the full run")
+    if sha256_file(_require(model_path)) != protocol["model_sha256"]:
+        raise StaleOrMissingInput(f"{model_path} does not match the model used for run {run_id}")
+
+    inputs = {
+        "batch_summary": results_dir / "batch_summary.json",
+        "wheel_slip": results_dir / "single_trial_wheel_slip.json",
+        "camera_failure": results_dir / "single_trial_camera_failure.json",
+    }
+    data = {k: load_json(_require(p)) for k, p in inputs.items()}
+    for k, d in data.items():
+        if d.get("run_id") != run_id:
+            raise StaleOrMissingInput(f"{inputs[k]} has run_id {d.get('run_id')}, expected {run_id}")
+
+    bundle = load_bundle(model_path)
+    history = bundle.history
+    for key in ("train_loss", "val_loss", "best_epoch"):
+        if key not in history:
+            raise StaleOrMissingInput(f"checkpoint history lacks '{key}'")
+
     print("Generating figures...")
-    
-    # 1. Bar chart of average RMSE
-    if (results_dir / "batch_summary.json").exists():
-        batch_summary = load_json(results_dir / "batch_summary.json")
-        plot_rmse_bar_chart(batch_summary, "fig_rmse_comparison")
-        print("Created fig_rmse_comparison")
-        
-    # 2. Box plots of error distribution
-    # Note: Requires the full data which we didn't save to keep JSON small.
-    # Instead, we'll recreate a mockup or skip if data not present.
-    # We will skip for now to save space, or you can implement it if `all_rmse_cm` is saved.
-        
-    # 3. Error over time for camera failure
-    if (results_dir / "single_trial_camera_failure.json").exists():
-        cam_fail_data = load_json(results_dir / "single_trial_camera_failure.json")
-        
-        # Clean up none values
-        def clean_errs(errs):
-            return [0.0 if e is None else e for e in errs]
-            
-        errors_dict = {
-            "ekf": clean_errs(cam_fail_data["ekf"]["pos_err"]),
-            "adaptive_ekf": clean_errs(cam_fail_data["adaptive_ekf"]["pos_err"]),
-            "ml_adaptive": clean_errs(cam_fail_data["ml_adaptive"]["pos_err"])
-        }
-        
-        plot_error_over_time(
-            cam_fail_data["time"], 
-            errors_dict, 
-            (5.0, 12.0), # Camera failure window from ScenarioConfig
-            "Position Error During Camera Failure", 
-            "fig_camera_failure_error"
-        )
-        print("Created fig_camera_failure_error")
-        
-        # Plot confidences during camera failure
-        plot_confidences(
-            cam_fail_data["time"],
-            cam_fail_data["confidences"],
-            (5.0, 12.0),
-            "Sensor Confidence During Camera Failure",
-            "fig_camera_failure_confidence"
-        )
-        print("Created fig_camera_failure_confidence")
+    start = time.time()
+    written = []
 
-    # 4. Error over time for wheel slip
-    if (results_dir / "single_trial_wheel_slip.json").exists():
-        slip_data = load_json(results_dir / "single_trial_wheel_slip.json")
-        errors_dict = {
-            "ekf": [0.0 if e is None else e for e in slip_data["ekf"]["pos_err"]],
-            "ml_adaptive": [0.0 if e is None else e for e in slip_data["ml_adaptive"]["pos_err"]]
-        }
-        plot_error_over_time(
-            slip_data["time"], 
-            errors_dict, 
-            (5.0, 10.0), 
-            "Position Error During Wheel Slip", 
-            "fig_wheel_slip_error"
-        )
-        print("Created fig_wheel_slip_error")
+    written += plot_training_curves(history, "fig_training_curves", figures_dir)
+    print("Created fig_training_curves")
 
-    # 5. Training Curves
-    model_path = models_dir / "confidence_net.pth"
-    if model_path.exists():
-        checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
-        if "history" in checkpoint:
-            plot_training_curves(checkpoint["history"], "fig_training_curves")
-            print("Created fig_training_curves")
-            
-    print("All figures generated in 'figures/' directory.")
+    written += plot_rmse_bar_chart(data["batch_summary"]["scenarios"], "fig_rmse_comparison", figures_dir)
+    print("Created fig_rmse_comparison")
+
+    slip = data["wheel_slip"]
+    written += plot_error_over_time(
+        slip["time"],
+        {m: [float("nan") if e is None else e for e in slip["methods"][m]["pos_err_m"]]
+         for m in ("ekf", "adaptive_ekf", "ml_adaptive")},
+        _windows(slip),
+        f"Position Error During Wheel Slip (illustrative trial, seed {slip['seed']})",
+        "fig_wheel_slip_error",
+        figures_dir,
+    )
+    print("Created fig_wheel_slip_error")
+
+    cam = data["camera_failure"]
+    written += plot_error_over_time(
+        cam["time"],
+        {m: [float("nan") if e is None else e for e in cam["methods"][m]["pos_err_m"]]
+         for m in ("ekf", "adaptive_ekf", "ml_adaptive")},
+        _windows(cam),
+        f"Position Error During Camera Failure (illustrative trial, seed {cam['seed']})",
+        "fig_camera_failure_error",
+        figures_dir,
+    )
+    print("Created fig_camera_failure_error")
+
+    if cam["confidences"] is None:
+        raise StaleOrMissingInput("camera-failure trial has no ML confidences")
+    written += plot_confidences(
+        cam["time"],
+        [[float("nan") if v is None else v for v in row] for row in cam["confidences"]],
+        _windows(cam),
+        f"Sensor Confidence During Camera Failure (illustrative trial, seed {cam['seed']})",
+        "fig_camera_failure_confidence",
+        figures_dir,
+    )
+    print("Created fig_camera_failure_confidence")
+
+    expected = [figures_dir / f"{name}.{ext}" for name in FIGURES for ext in ("png", "pdf")]
+    missing = [str(p) for p in expected if not p.exists() or p.stat().st_mtime < start - 1]
+    if missing:
+        raise RuntimeError(f"figure generation incomplete; not written: {missing}")
+
+    provenance = {
+        "run_id": run_id,
+        "created_utc": utc_now(),
+        "model_sha256": protocol["model_sha256"],
+        "inputs": {k: {"path": str(p), "sha256": sha256_file(p)} for k, p in
+                   {**inputs, "protocol": results_dir / "protocol.json", "model": model_path}.items()},
+        "figures": {str(p): sha256_file(p) for p in expected},
+        "illustrative_seeds": {"wheel_slip": slip["seed"], "camera_failure": cam["seed"]},
+    }
+    with open(figures_dir / "figure_provenance.json", "w") as f:
+        json.dump(provenance, f, indent=2)
+    print(f"All {len(expected)} figure files generated in '{figures_dir}/' for run {run_id}.")
+    return expected
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate the five research figures")
+    parser.add_argument("--results_dir", default="results")
+    parser.add_argument("--model_path", default="models/confidence_net.pth")
+    parser.add_argument("--figures_dir", default="figures")
+    parser.add_argument("--allow_smoke", action="store_true")
+    args = parser.parse_args()
+    try:
+        generate_all_figures(args.results_dir, args.model_path, args.figures_dir, args.allow_smoke)
+    except StaleOrMissingInput as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    generate_all_figures()
+    main()

@@ -1,0 +1,155 @@
+{
+ "runs": 200,
+ "seconds": 120,
+ "first_seed": 500000,
+ "fault_starts_at_s": 5,
+ "conditions": {
+  "nothing": {},
+  "gyro": {
+   "drift": true
+  },
+  "noise": {
+   "noise": "severe"
+  },
+  "three": {
+   "drift": true,
+   "slip": true,
+   "echo": true
+  },
+  "dark": {
+   "light": 0
+  }
+ },
+ "results": {
+  "nothing": {
+   "dead_reckoning": {
+    "crashed": 7,
+    "median_crash_s": 76.05
+   },
+   "ekf": {
+    "crashed": 0,
+    "median_crash_s": null
+   },
+   "adaptive_ekf": {
+    "crashed": 54,
+    "median_crash_s": 98.1
+   },
+   "ml_adaptive": {
+    "crashed": 17,
+    "median_crash_s": 98.85
+   },
+   "ekf_tuned": {
+    "crashed": 0,
+    "median_crash_s": null
+   },
+   "filter_trained": {
+    "crashed": 0,
+    "median_crash_s": null
+   }
+  },
+  "gyro": {
+   "dead_reckoning": {
+    "crashed": 198,
+    "median_crash_s": 45.7
+   },
+   "ekf": {
+    "crashed": 183,
+    "median_crash_s": 50.85
+   },
+   "adaptive_ekf": {
+    "crashed": 199,
+    "median_crash_s": 34.85
+   },
+   "ml_adaptive": {
+    "crashed": 197,
+    "median_crash_s": 40.45
+   },
+   "ekf_tuned": {
+    "crashed": 102,
+    "median_crash_s": 73.9
+   },
+   "filter_trained": {
+    "crashed": 14,
+    "median_crash_s": 110.05
+   }
+  },
+  "noise": {
+   "dead_reckoning": {
+    "crashed": 199,
+    "median_crash_s": 45.75
+   },
+   "ekf": {
+    "crashed": 155,
+    "median_crash_s": 71.85
+   },
+   "adaptive_ekf": {
+    "crashed": 192,
+    "median_crash_s": 48.25
+   },
+   "ml_adaptive": {
+    "crashed": 192,
+    "median_crash_s": 49.4
+   },
+   "ekf_tuned": {
+    "crashed": 53,
+    "median_crash_s": 91.85
+   },
+   "filter_trained": {
+    "crashed": 10,
+    "median_crash_s": 105.1
+   }
+  },
+  "three": {
+   "dead_reckoning": {
+    "crashed": 200,
+    "median_crash_s": 30.9
+   },
+   "ekf": {
+    "crashed": 179,
+    "median_crash_s": 52.85
+   },
+   "adaptive_ekf": {
+    "crashed": 200,
+    "median_crash_s": 33.95
+   },
+   "ml_adaptive": {
+    "crashed": 200,
+    "median_crash_s": 35.7
+   },
+   "ekf_tuned": {
+    "crashed": 103,
+    "median_crash_s": 74.15
+   },
+   "filter_trained": {
+    "crashed": 23,
+    "median_crash_s": 74.2
+   }
+  },
+  "dark": {
+   "dead_reckoning": {
+    "crashed": 7,
+    "median_crash_s": 76.05
+   },
+   "ekf": {
+    "crashed": 42,
+    "median_crash_s": 78.65
+   },
+   "adaptive_ekf": {
+    "crashed": 2,
+    "median_crash_s": 79.65
+   },
+   "ml_adaptive": {
+    "crashed": 13,
+    "median_crash_s": 95.55
+   },
+   "ekf_tuned": {
+    "crashed": 0,
+    "median_crash_s": null
+   },
+   "filter_trained": {
+    "crashed": 0,
+    "median_crash_s": null
+   }
+  }
+ }
+}

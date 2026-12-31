@@ -1,0 +1,44 @@
+{
+    "wheel_slip": {
+        "ekf": {
+            "mean_recovery_s": NaN,
+            "std_recovery_s": NaN
+        },
+        "adaptive_ekf": {
+            "mean_recovery_s": NaN,
+            "std_recovery_s": NaN
+        },
+        "ml_adaptive": {
+            "mean_recovery_s": NaN,
+            "std_recovery_s": NaN
+        }
+    },
+    "imu_drift": {
+        "ekf": {
+            "mean_recovery_s": 10.500000000000071,
+            "std_recovery_s": 0.4650268809434635
+        },
+        "adaptive_ekf": {
+            "mean_recovery_s": 10.45000000000007,
+            "std_recovery_s": 0.4669047011971567
+        },
+        "ml_adaptive": {
+            "mean_recovery_s": 10.925000000000077,
+            "std_recovery_s": 0.07500000000000107
+        }
+    },
+    "camera_failure": {
+        "ekf": {
+            "mean_recovery_s": NaN,
+            "std_recovery_s": NaN
+        },
+        "adaptive_ekf": {
+            "mean_recovery_s": NaN,
+            "std_recovery_s": NaN
+        },
+        "ml_adaptive": {
+            "mean_recovery_s": NaN,
+            "std_recovery_s": NaN
+        }
+    }
+}

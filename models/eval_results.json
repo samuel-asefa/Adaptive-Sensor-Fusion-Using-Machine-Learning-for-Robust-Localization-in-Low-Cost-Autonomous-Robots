@@ -1,8 +1,80 @@
 {
-    "test_mse": 0.005431716330349445,
-    "test_mae_overall": 0.03381172567605972,
-    "test_mae_encoder": 0.0236219372600317,
-    "test_mae_imu": 0.025686725974082947,
-    "test_mae_ultrasonic": 0.03174523264169693,
-    "test_mae_camera": 0.05419296398758888
+    "n_test_observations": 15000,
+    "test_mse": 0.025808757171034813,
+    "test_mae_overall": 0.10270004719495773,
+    "test_mse_encoder": 0.002060994738712907,
+    "test_mae_encoder": 0.03640485182404518,
+    "test_spearman_encoder": 0.9356373224968606,
+    "constant_baseline_mse_encoder": 0.03523482009768486,
+    "test_mse_imu": 0.06490445882081985,
+    "test_mae_imu": 0.21169976890087128,
+    "test_spearman_imu": 0.4493344334505827,
+    "constant_baseline_mse_imu": 0.08190802484750748,
+    "test_mse_ultrasonic": 0.029554272070527077,
+    "test_mae_ultrasonic": 0.10606943070888519,
+    "test_spearman_ultrasonic": 0.7840613171921162,
+    "constant_baseline_mse_ultrasonic": 0.1394449770450592,
+    "test_mse_camera": 0.006715296767652035,
+    "test_mae_camera": 0.056626178324222565,
+    "test_spearman_camera": 0.9544647035144442,
+    "constant_baseline_mse_camera": 0.07258620113134384,
+    "constant_baseline_mse": 0.08229350298643112,
+    "partition_counts": {
+        "train": {
+            "observations": 70000,
+            "episodes": 280
+        },
+        "val": {
+            "observations": 15000,
+            "episodes": 60
+        },
+        "test": {
+            "observations": 15000,
+            "episodes": 60
+        },
+        "total": {
+            "observations": 100000,
+            "episodes": 400
+        }
+    },
+    "best_epoch": 30,
+    "epochs_completed": 30,
+    "stopped_early": false,
+    "best_val_loss": 0.02866438388923804,
+    "reload_max_abs_prediction_difference": 0.0,
+    "reload_normalizer_match": true,
+    "model_sha256": "0e2b3ae511f8b47020abcb041bc7a7c1619db4d6162623c788fa074e08d20ded",
+    "dataset_sha256": "cd4b5a1aff3e08c399f7fa387f72d28ff0394368f360f1895d62adc549490488",
+    "train_target_mean": [
+        0.7540410161018372,
+        0.5267146229743958,
+        0.4372311532497406,
+        0.37656739354133606
+    ],
+    "noise_calibration": {
+        "r_encoder_m2": 2.5577878227121857e-05,
+        "r_imu_rad2_per_s2": 0.00025397701311866735,
+        "r_ultrasonic_m2": 0.004840091305319767,
+        "r_camera_m2_per_axis": 0.002323059893588807,
+        "actuator": {
+            "tau_s": 1.0,
+            "sigma_v": 0.03,
+            "sigma_omega": 0.05
+        },
+        "q_position_floor_m2": 1e-08,
+        "q_heading_floor_rad2": 1e-08,
+        "initial_position_std_m": 0.05,
+        "initial_heading_std_rad": 0.035,
+        "calibration": {
+            "source": "training partition, base condition 'normal', steps with no fault window or drift flag",
+            "episodes": 114,
+            "samples": {
+                "encoder": 21704,
+                "imu": 21704,
+                "ultrasonic": 14410,
+                "camera_axis_values": 43408
+            },
+            "statistic": "mean squared error against ground truth"
+        }
+    }
 }

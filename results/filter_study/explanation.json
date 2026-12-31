@@ -1,0 +1,229 @@
+{
+ "runs": 200,
+ "first_seed": 71000000,
+ "note": "descriptive; seeds separate from the study",
+ "swap_rmse_cm": {
+  "normal": {
+   "ml_adaptive": {
+    "none": 1.86,
+    "encoder": 1.83,
+    "imu": 1.64,
+    "ultrasonic": 1.8,
+    "camera": 1.59
+   },
+   "filter_trained": {
+    "none": 1.46,
+    "encoder": 1.46,
+    "imu": 1.55,
+    "ultrasonic": 1.52,
+    "camera": 1.57
+   }
+  },
+  "moderate": {
+   "ml_adaptive": {
+    "none": 5.12,
+    "encoder": 5.04,
+    "imu": 3.26,
+    "ultrasonic": 5.08,
+    "camera": 3.8
+   },
+   "filter_trained": {
+    "none": 2.56,
+    "encoder": 2.74,
+    "imu": 3.95,
+    "ultrasonic": 2.68,
+    "camera": 3.23
+   }
+  },
+  "severe": {
+   "ml_adaptive": {
+    "none": 15.07,
+    "encoder": 16.01,
+    "imu": 6.74,
+    "ultrasonic": 14.11,
+    "camera": 10.2
+   },
+   "filter_trained": {
+    "none": 4.44,
+    "encoder": 5.37,
+    "imu": 11.39,
+    "ultrasonic": 5.17,
+    "camera": 6.64
+   }
+  },
+  "imu_drift": {
+   "ml_adaptive": {
+    "none": 6.75,
+    "encoder": 6.84,
+    "imu": 1.92,
+    "ultrasonic": 8.32,
+    "camera": 3.67
+   },
+   "filter_trained": {
+    "none": 1.6,
+    "encoder": 1.59,
+    "imu": 4.43,
+    "ultrasonic": 1.71,
+    "camera": 2.55
+   }
+  }
+ },
+ "trust": {
+  "ml_adaptive": {
+   "camera_sigma_cm": [
+    {
+     "tags": 14.6,
+     "q1": 9.56,
+     "median": 14.55,
+     "q3": 27.59,
+     "true": 18.25
+    },
+    {
+     "tags": 24.2,
+     "q1": 9.06,
+     "median": 13.34,
+     "q3": 24.39,
+     "true": 17.1
+    },
+    {
+     "tags": 34.1,
+     "q1": 8.61,
+     "median": 12.37,
+     "q3": 21.79,
+     "true": 15.91
+    },
+    {
+     "tags": 46.3,
+     "q1": 8.24,
+     "median": 11.12,
+     "q3": 18.47,
+     "true": 14.44
+    },
+    {
+     "tags": 63.2,
+     "q1": 7.74,
+     "median": 9.58,
+     "q3": 13.21,
+     "true": 12.42
+    },
+    {
+     "tags": 77.0,
+     "q1": 7.31,
+     "median": 8.58,
+     "q3": 11.16,
+     "true": 10.75
+    },
+    {
+     "tags": 91.4,
+     "q1": 6.88,
+     "median": 7.9,
+     "q3": 9.67,
+     "true": 9.04
+    },
+    {
+     "tags": 107.8,
+     "q1": 6.39,
+     "median": 7.15,
+     "q3": 8.17,
+     "true": 7.06
+    },
+    {
+     "tags": 122.3,
+     "q1": 5.95,
+     "median": 6.44,
+     "q3": 7.16,
+     "true": 5.32
+    },
+    {
+     "tags": 136.4,
+     "q1": 5.67,
+     "median": 5.97,
+     "q3": 6.34,
+     "true": 3.63
+    }
+   ],
+   "sonar_clean": 1.367,
+   "sonar_false": 50.0,
+   "gyro": 1.533,
+   "wheels": 1.265
+  },
+  "filter_trained": {
+   "camera_sigma_cm": [
+    {
+     "tags": 14.6,
+     "q1": 17.76,
+     "median": 19.36,
+     "q3": 21.09,
+     "true": 18.25
+    },
+    {
+     "tags": 24.2,
+     "q1": 15.9,
+     "median": 17.27,
+     "q3": 18.74,
+     "true": 17.1
+    },
+    {
+     "tags": 34.1,
+     "q1": 14.1,
+     "median": 15.32,
+     "q3": 16.58,
+     "true": 15.91
+    },
+    {
+     "tags": 46.3,
+     "q1": 12.2,
+     "median": 13.24,
+     "q3": 14.35,
+     "true": 14.44
+    },
+    {
+     "tags": 63.2,
+     "q1": 11.24,
+     "median": 11.93,
+     "q3": 12.7,
+     "true": 12.42
+    },
+    {
+     "tags": 77.0,
+     "q1": 9.39,
+     "median": 10.04,
+     "q3": 10.72,
+     "true": 10.75
+    },
+    {
+     "tags": 91.4,
+     "q1": 7.61,
+     "median": 8.18,
+     "q3": 8.75,
+     "true": 9.04
+    },
+    {
+     "tags": 107.8,
+     "q1": 5.71,
+     "median": 6.22,
+     "q3": 6.84,
+     "true": 7.06
+    },
+    {
+     "tags": 122.3,
+     "q1": 4.54,
+     "median": 4.84,
+     "q3": 5.18,
+     "true": 5.32
+    },
+    {
+     "tags": 136.4,
+     "q1": 3.68,
+     "median": 3.95,
+     "q3": 4.19,
+     "true": 3.63
+    }
+   ],
+   "sonar_clean": 0.191,
+   "sonar_false": 10.622,
+   "gyro": 123.345,
+   "wheels": 5.701
+  }
+ }
+}

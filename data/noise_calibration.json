@@ -1,0 +1,26 @@
+{
+  "r_encoder_m2": 2.5577878227121857e-05,
+  "r_imu_rad2_per_s2": 0.00025397701311866735,
+  "r_ultrasonic_m2": 0.004840091305319767,
+  "r_camera_m2_per_axis": 0.002323059893588807,
+  "actuator": {
+    "tau_s": 1.0,
+    "sigma_v": 0.03,
+    "sigma_omega": 0.05
+  },
+  "q_position_floor_m2": 1e-08,
+  "q_heading_floor_rad2": 1e-08,
+  "initial_position_std_m": 0.05,
+  "initial_heading_std_rad": 0.035,
+  "calibration": {
+    "source": "training partition, base condition 'normal', steps with no fault window or drift flag",
+    "episodes": 114,
+    "samples": {
+      "encoder": 21704,
+      "imu": 21704,
+      "ultrasonic": 14410,
+      "camera_axis_values": 43408
+    },
+    "statistic": "mean squared error against ground truth"
+  }
+}

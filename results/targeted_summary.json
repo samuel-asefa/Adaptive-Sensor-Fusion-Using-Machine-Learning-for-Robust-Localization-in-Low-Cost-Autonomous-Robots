@@ -1,0 +1,698 @@
+{
+  "run_id": "0d9974ec031b51dc",
+  "protocol_version": "2026-10-31.1",
+  "mode": "full",
+  "experiment": "recovery",
+  "scenarios": {
+    "wheel_slip": {
+      "dead_reckoning": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 18.140286028229472,
+          "sd": 6.8995913648780824,
+          "se": 0.6899591364878083,
+          "ci95_low": 16.77125741376207,
+          "ci95_high": 19.50931464269687,
+          "median": 17.48768190334494,
+          "q1": 12.926597096619192,
+          "q3": 22.912435140492768,
+          "min": 4.8590857921486,
+          "max": 35.771151435167276
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 2.455205087500326,
+          "sd": 1.6978587152329436,
+          "se": 0.16978587152329436,
+          "ci95_low": 2.1183130830971297,
+          "ci95_high": 2.792097091903522,
+          "median": 2.012276798365173,
+          "q1": 1.3341237926101175,
+          "q3": 3.1283377044879392,
+          "min": 0.20092896253115813,
+          "max": 9.537330779677452
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 28.562688137245516,
+          "sd": 12.413311462154319,
+          "se": 1.241331146215432,
+          "ci95_low": 26.099617834489152,
+          "ci95_high": 31.025758440001884,
+          "median": 27.015995030808615,
+          "q1": 20.15957791656126,
+          "q3": 37.17581414075512,
+          "min": 4.650492946918469,
+          "max": 69.02747798709515
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 30.52147601139581,
+          "sd_of_per_trial_peaks": 11.605536099776328,
+          "largest_across_all_trials": 69.02747798709515,
+          "trial_id_of_largest": 62
+        },
+        "mean_ultrasonic_updates_per_trial": 0.0,
+        "mean_camera_updates_per_trial": 0.0
+      },
+      "ekf": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 1.7915341681698398,
+          "sd": 0.3821127138282481,
+          "se": 0.038211271382824805,
+          "ci95_low": 1.7157147157533401,
+          "ci95_high": 1.8673536205863392,
+          "median": 1.7168353646584478,
+          "q1": 1.530553777577568,
+          "q3": 1.9549046933603291,
+          "min": 1.2374352152202754,
+          "max": 3.5661166760871175
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 1.156867314885595,
+          "sd": 0.571159699993926,
+          "se": 0.0571159699993926,
+          "ci95_low": 1.043536839010939,
+          "ci95_high": 1.270197790760251,
+          "median": 1.0432650273506758,
+          "q1": 0.7638411802399854,
+          "q3": 1.3313766838293235,
+          "min": 0.4028821877236411,
+          "max": 3.1043389954923595
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 1.5071643047936554,
+          "sd": 0.9486892533934621,
+          "se": 0.09486892533934621,
+          "ci95_low": 1.3189237749639129,
+          "ci95_high": 1.6954048346233979,
+          "median": 1.36891541361099,
+          "q1": 0.7813398645722095,
+          "q3": 2.1646979255083596,
+          "min": 0.08206764106463972,
+          "max": 4.833620822854515
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 5.24648303312103,
+          "sd_of_per_trial_peaks": 1.497952745494352,
+          "largest_across_all_trials": 10.268924908121658,
+          "trial_id_of_largest": 15
+        },
+        "mean_ultrasonic_updates_per_trial": 183.71,
+        "mean_camera_updates_per_trial": 300.0
+      },
+      "adaptive_ekf": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 1.964486428842639,
+          "sd": 0.7579883228437475,
+          "se": 0.07579883228437476,
+          "ci95_low": 1.814085100919419,
+          "ci95_high": 2.114887756765859,
+          "median": 1.7605806360577083,
+          "q1": 1.5219039242224883,
+          "q3": 2.0445458759583715,
+          "min": 1.1951534339843237,
+          "max": 6.140111825686424
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 1.2609305773080224,
+          "sd": 0.7343287761716852,
+          "se": 0.07343287761716852,
+          "ci95_low": 1.1152238167419741,
+          "ci95_high": 1.4066373378740706,
+          "median": 1.03369069188793,
+          "q1": 0.7624180559222976,
+          "q3": 1.4996001411752427,
+          "min": 0.35854338696845217,
+          "max": 3.795400334658533
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 2.163209990302023,
+          "sd": 1.9299105377442491,
+          "se": 0.1929910537744249,
+          "ci95_low": 1.7802738699132858,
+          "ci95_high": 2.546146110690761,
+          "median": 1.4586049531251966,
+          "q1": 0.9438658364591272,
+          "q3": 2.7208775755476906,
+          "min": 0.12894825771187854,
+          "max": 10.319110430100197
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 5.331574186059185,
+          "sd_of_per_trial_peaks": 1.6915995672138233,
+          "largest_across_all_trials": 10.548998654303137,
+          "trial_id_of_largest": 68
+        },
+        "mean_ultrasonic_updates_per_trial": 183.47,
+        "mean_camera_updates_per_trial": 300.0
+      },
+      "ml_adaptive": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 1.9525886136784174,
+          "sd": 0.5288100100130477,
+          "se": 0.052881001001304766,
+          "ci95_low": 1.8476612350788808,
+          "ci95_high": 2.057515992277954,
+          "median": 1.846501516144863,
+          "q1": 1.628419857287459,
+          "q3": 2.1200694316902284,
+          "min": 1.1763561314664472,
+          "max": 4.318721623611586
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 1.169725048917945,
+          "sd": 0.6264762312453729,
+          "se": 0.06264762312453728,
+          "ci95_low": 1.0454185731425107,
+          "ci95_high": 1.2940315246933791,
+          "median": 1.0096073049135992,
+          "q1": 0.7185240877699195,
+          "q3": 1.4702391078755008,
+          "min": 0.3170398516027545,
+          "max": 3.2118974969501246
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 1.7420301407327798,
+          "sd": 1.135379888876188,
+          "se": 0.1135379888876188,
+          "ci95_low": 1.5167461385417622,
+          "ci95_high": 1.9673141429237977,
+          "median": 1.4045857273571456,
+          "q1": 0.9622530569271062,
+          "q3": 2.2238475026945648,
+          "min": 0.03921657372318067,
+          "max": 6.109612707142909
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 5.382830101108621,
+          "sd_of_per_trial_peaks": 1.7838056309410009,
+          "largest_across_all_trials": 11.413380734474591,
+          "trial_id_of_largest": 28
+        },
+        "mean_ultrasonic_updates_per_trial": 183.63,
+        "mean_camera_updates_per_trial": 300.0
+      }
+    },
+    "imu_drift": {
+      "dead_reckoning": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 23.469442484791347,
+          "sd": 11.50866379664088,
+          "se": 1.1508663796640881,
+          "ci95_low": 21.185873905340436,
+          "ci95_high": 25.75301106424226,
+          "median": 21.26627911395745,
+          "q1": 15.329108310084555,
+          "q3": 27.37245472663729,
+          "min": 6.912649149126455,
+          "max": 57.95453512377189
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 9.801397436325102,
+          "sd": 6.445150834980102,
+          "se": 0.6445150834980102,
+          "ci95_low": 8.522539682145316,
+          "ci95_high": 11.080255190504888,
+          "median": 8.575959144781649,
+          "q1": 4.760456246438126,
+          "q3": 12.784689984541124,
+          "min": 1.6842722668245687,
+          "max": 37.839933897390786
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 47.72713159076153,
+          "sd": 29.025059243830448,
+          "se": 2.902505924383045,
+          "ci95_low": 41.967930133746314,
+          "ci95_high": 53.486333047776746,
+          "median": 42.81813049595631,
+          "q1": 26.419833941399567,
+          "q3": 61.50173301387253,
+          "min": 4.891338429858562,
+          "max": 140.19992236669304
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 48.617379943892466,
+          "sd_of_per_trial_peaks": 28.20500709768965,
+          "largest_across_all_trials": 140.19992236669304,
+          "trial_id_of_largest": 92
+        },
+        "mean_ultrasonic_updates_per_trial": 0.0,
+        "mean_camera_updates_per_trial": 0.0
+      },
+      "ekf": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 4.771009966223799,
+          "sd": 4.394397534280316,
+          "se": 0.43943975342803154,
+          "ci95_low": 3.8990661583051036,
+          "ci95_high": 5.642953774142495,
+          "median": 3.723507716930567,
+          "q1": 2.5277815864622766,
+          "q3": 5.257285271548965,
+          "min": 1.4419176114171004,
+          "max": 31.33896187692932
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 6.00257872858636,
+          "sd": 4.729426549180216,
+          "se": 0.4729426549180216,
+          "ci95_low": 5.0641578956065,
+          "ci95_high": 6.94099956156622,
+          "median": 5.021354049078852,
+          "q1": 3.0217215317565453,
+          "q3": 7.2937416395349235,
+          "min": 1.1892403851046853,
+          "max": 28.910747788788697
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 8.191479759079078,
+          "sd": 11.703195864311384,
+          "se": 1.1703195864311384,
+          "ci95_low": 5.869311796999782,
+          "ci95_high": 10.513647721158373,
+          "median": 6.011307985601019,
+          "q1": 2.8697922739581947,
+          "q3": 8.948524222452075,
+          "min": 0.19402548621043883,
+          "max": 90.98814593590546
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 11.052274338899869,
+          "sd_of_per_trial_peaks": 12.49862524948868,
+          "largest_across_all_trials": 90.98814593590546,
+          "trial_id_of_largest": 92
+        },
+        "mean_ultrasonic_updates_per_trial": 183.66,
+        "mean_camera_updates_per_trial": 300.0
+      },
+      "adaptive_ekf": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 9.994760795414708,
+          "sd": 8.250847338906002,
+          "se": 0.8250847338906002,
+          "ci95_low": 8.357613679997948,
+          "ci95_high": 11.631907910831467,
+          "median": 7.784624598584444,
+          "q1": 3.8449077000007508,
+          "q3": 13.500276428497473,
+          "min": 1.416245811928616,
+          "max": 46.234957721962104
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 7.658006100323804,
+          "sd": 5.692401271764809,
+          "se": 0.5692401271764809,
+          "ci95_low": 6.528510190501272,
+          "ci95_high": 8.787502010146335,
+          "median": 6.2805733548234635,
+          "q1": 3.3392381042703794,
+          "q3": 10.258735037374409,
+          "min": 1.1821031953169487,
+          "max": 34.65032596720842
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 22.443106742376077,
+          "sd": 20.504738675796517,
+          "se": 2.050473867579652,
+          "ci95_low": 18.374521735698963,
+          "ci95_high": 26.511691749053192,
+          "median": 17.223681832062205,
+          "q1": 5.650144099799951,
+          "q3": 32.65668214155556,
+          "min": 0.047412255804924475,
+          "max": 103.66497608622774
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 23.77920435053789,
+          "sd_of_per_trial_peaks": 19.68711027470839,
+          "largest_across_all_trials": 106.88689362090795,
+          "trial_id_of_largest": 15
+        },
+        "mean_ultrasonic_updates_per_trial": 181.4,
+        "mean_camera_updates_per_trial": 300.0
+      },
+      "ml_adaptive": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 6.693716079044494,
+          "sd": 7.119784818808496,
+          "se": 0.7119784818808496,
+          "ci95_low": 5.280996306187094,
+          "ci95_high": 8.106435851901892,
+          "median": 4.55533592290697,
+          "q1": 2.840101061850664,
+          "q3": 7.240346064162842,
+          "min": 1.4103800902344856,
+          "max": 46.25248401380297
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 6.530991843285274,
+          "sd": 5.207158518253369,
+          "se": 0.5207158518253369,
+          "ci95_low": 5.497778623174157,
+          "ci95_high": 7.564205063396391,
+          "median": 5.257816085051409,
+          "q1": 3.164619495776799,
+          "q3": 8.19764010986433,
+          "min": 1.1619965607268639,
+          "max": 34.03328895436112
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 12.962613619836723,
+          "sd": 18.694154512089355,
+          "se": 1.8694154512089354,
+          "ci95_low": 9.253287792135701,
+          "ci95_high": 16.67193944753775,
+          "median": 7.768966577591363,
+          "q1": 3.6835120969576125,
+          "q3": 13.59565980470121,
+          "min": 0.2505404649340671,
+          "max": 119.38176699664295
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 15.23127300055935,
+          "sd_of_per_trial_peaks": 17.95809988970314,
+          "largest_across_all_trials": 119.38176699664295,
+          "trial_id_of_largest": 92
+        },
+        "mean_ultrasonic_updates_per_trial": 182.89,
+        "mean_camera_updates_per_trial": 300.0
+      }
+    },
+    "camera_failure": {
+      "dead_reckoning": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 13.772171083343537,
+          "sd": 6.369533451908873,
+          "se": 0.6369533451908872,
+          "ci95_low": 12.508317458495618,
+          "ci95_high": 15.036024708191457,
+          "median": 12.306084727541139,
+          "q1": 9.031543344907519,
+          "q3": 17.51772927508356,
+          "min": 3.898781607862133,
+          "max": 32.68799424231689
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 2.3049749072247057,
+          "sd": 1.3249762563398373,
+          "se": 0.13249762563398373,
+          "ci95_low": 2.0420708724071037,
+          "ci95_high": 2.5678789420423076,
+          "median": 2.0288833422962047,
+          "q1": 1.3344840772188822,
+          "q3": 3.166739454935716,
+          "min": 0.24884253514846003,
+          "max": 6.259522250302677
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 21.16238781399472,
+          "sd": 11.041028975067231,
+          "se": 1.104102897506723,
+          "ci95_low": 18.971608128552024,
+          "ci95_high": 23.353167499437415,
+          "median": 19.611489159243195,
+          "q1": 11.277630109711195,
+          "q3": 28.275409588078105,
+          "min": 1.9299449439493945,
+          "max": 50.48149725153376
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 22.809697002446757,
+          "sd_of_per_trial_peaks": 9.908195679396774,
+          "largest_across_all_trials": 50.48149725153376,
+          "trial_id_of_largest": 58
+        },
+        "mean_ultrasonic_updates_per_trial": 0.0,
+        "mean_camera_updates_per_trial": 0.0
+      },
+      "ekf": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 2.819547335262508,
+          "sd": 1.0069193767328757,
+          "se": 0.10069193767328756,
+          "ci95_low": 2.6197526856509152,
+          "ci95_high": 3.019341984874101,
+          "median": 2.5259842167834528,
+          "q1": 2.1031137437326444,
+          "q3": 3.43511821613407,
+          "min": 1.2923755166227144,
+          "max": 5.56504714631761
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 1.4805045861030743,
+          "sd": 0.7695140636829612,
+          "se": 0.07695140636829612,
+          "ci95_low": 1.327816301144668,
+          "ci95_high": 1.6331928710614807,
+          "median": 1.3610637143560018,
+          "q1": 0.8172243361498468,
+          "q3": 2.0261051996806043,
+          "min": 0.3324250741215357,
+          "max": 4.1066609972321935
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 1.6013613945064202,
+          "sd": 0.8510122662858869,
+          "se": 0.08510122662858868,
+          "ci95_low": 1.4325020980357925,
+          "ci95_high": 1.7702206909770484,
+          "median": 1.4969749968716761,
+          "q1": 0.8836455138028849,
+          "q3": 2.210686630682331,
+          "min": 0.0947729196145182,
+          "max": 3.756135015984199
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 7.125640159293897,
+          "sd_of_per_trial_peaks": 2.703700012076251,
+          "largest_across_all_trials": 13.875336627493759,
+          "trial_id_of_largest": 57
+        },
+        "mean_ultrasonic_updates_per_trial": 185.68,
+        "mean_camera_updates_per_trial": 160.0
+      },
+      "adaptive_ekf": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 2.787972339052696,
+          "sd": 1.15525833349588,
+          "se": 0.11552583334958799,
+          "ci95_low": 2.5587440221832765,
+          "ci95_high": 3.0172006559221156,
+          "median": 2.413646438456918,
+          "q1": 1.9491873520072671,
+          "q3": 3.2643155209217505,
+          "min": 1.180132965440547,
+          "max": 6.186604155215952
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 1.540959410249067,
+          "sd": 0.8337295227048563,
+          "se": 0.08337295227048563,
+          "ci95_low": 1.375529385056645,
+          "ci95_high": 1.7063894354414888,
+          "median": 1.4292934623026943,
+          "q1": 0.8473892248472115,
+          "q3": 2.141332210393081,
+          "min": 0.3019030707509988,
+          "max": 4.323448681407843
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 1.7885414206239674,
+          "sd": 1.0792068858703339,
+          "se": 0.1079206885870334,
+          "ci95_low": 1.574403360911086,
+          "ci95_high": 2.0026794803368486,
+          "median": 1.6495150583026579,
+          "q1": 0.9613473707276039,
+          "q3": 2.406278690586416,
+          "min": 0.1716165672376931,
+          "max": 4.632452098328458
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 7.029726311343529,
+          "sd_of_per_trial_peaks": 2.940493741772241,
+          "largest_across_all_trials": 15.533201469262517,
+          "trial_id_of_largest": 33
+        },
+        "mean_ultrasonic_updates_per_trial": 185.63,
+        "mean_camera_updates_per_trial": 160.0
+      },
+      "ml_adaptive": {
+        "n_trials": 100,
+        "status_counts": {
+          "ok": 100
+        },
+        "unavailable_metrics": {
+          "count": 0,
+          "meaning": "trials whose estimate diverged (non-finite or >10 m error); metrics not computed and excluded from these descriptive statistics"
+        },
+        "pos_rmse_cm": {
+          "n": 100,
+          "mean": 2.6897700222955687,
+          "sd": 1.0725980374635358,
+          "se": 0.10725980374635356,
+          "ci95_low": 2.4769433014865596,
+          "ci95_high": 2.9025967431045783,
+          "median": 2.4285621646484885,
+          "q1": 1.9433462998378548,
+          "q3": 2.950017080332384,
+          "min": 1.115944294818667,
+          "max": 5.575904100932294
+        },
+        "heading_rmse_deg": {
+          "n": 100,
+          "mean": 1.4592370002465247,
+          "sd": 0.7956851092378074,
+          "se": 0.07956851092378074,
+          "ci95_low": 1.301355812065255,
+          "ci95_high": 1.6171181884277943,
+          "median": 1.3562821359524655,
+          "q1": 0.8081939778905094,
+          "q3": 1.9898636870405932,
+          "min": 0.2754536057126198,
+          "max": 4.318755260348211
+        },
+        "final_pos_err_cm": {
+          "n": 100,
+          "mean": 1.7171006589438522,
+          "sd": 1.0118942845683714,
+          "se": 0.10118942845683712,
+          "ci95_low": 1.5163188796863207,
+          "ci95_high": 1.9178824382013835,
+          "median": 1.5970443678716875,
+          "q1": 0.9132120245604666,
+          "q3": 2.303619006715568,
+          "min": 0.18195579702340745,
+          "max": 4.4299905652679215
+        },
+        "peak_pos_err_cm": {
+          "mean_of_per_trial_peaks": 6.758541790220575,
+          "sd_of_per_trial_peaks": 2.815809375565574,
+          "largest_across_all_trials": 14.487310712591189,
+          "trial_id_of_largest": 86
+        },
+        "mean_ultrasonic_updates_per_trial": 185.66,
+        "mean_camera_updates_per_trial": 160.0
+      }
+    }
+  }
+}

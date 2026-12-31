@@ -1,37 +1,18 @@
-"""
-Confidence prediction neural network.
-
-Architecture: MLP  12 → 32 → 16 → 4 (Sigmoid output)
-Input:  12 features describing current sensor state
-Output: 4 confidence values [encoder, imu, ultrasonic, camera] ∈ [0,1]
-
-Activation: ReLU in hidden layers, Sigmoid at output.
-"""
+import numpy as np
 import torch
 import torch.nn as nn
 
 
 class ConfidenceNet(nn.Module):
-    """
-    Lightweight MLP that predicts per-sensor reliability.
-
-    Table I from paper:
-    ┌─────────────────┬─────────┬────────────┐
-    │ Layer           │ Neurons │ Activation │
-    ├─────────────────┼─────────┼────────────┤
-    │ Input           │ 12      │ —          │
-    │ Hidden Layer 1  │ 32      │ ReLU       │
-    │ Hidden Layer 2  │ 16      │ ReLU       │
-    │ Output          │ 4       │ Sigmoid    │
-    └─────────────────┴─────────┴────────────┘
-    """
-
     INPUT_DIM = 12
-    OUTPUT_DIM = 4  # [encoder, imu, ultrasonic, camera]
+    HIDDEN_DIMS = (32, 16)
+    OUTPUT_DIM = 4
 
     def __init__(self, input_dim: int = None, dropout: float = 0.1):
         super().__init__()
         in_dim = input_dim if input_dim is not None else self.INPUT_DIM
+        self.input_dim = in_dim
+        self.dropout = dropout
 
         self.network = nn.Sequential(
             nn.Linear(in_dim, 32),
@@ -46,7 +27,6 @@ class ConfidenceNet(nn.Module):
             nn.Sigmoid(),
         )
 
-        # Initialize weights using Kaiming initialization for ReLU
         self._init_weights()
 
     def _init_weights(self):
@@ -56,24 +36,24 @@ class ConfidenceNet(nn.Module):
                 nn.init.zeros_(layer.bias)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """
-        Forward pass.
-
-        Args:
-            x: Input tensor of shape (batch_size, input_dim).
-
-        Returns:
-            Confidence tensor of shape (batch_size, 4).
-        """
         return self.network(x)
 
-    def predict_numpy(self, features: "np.ndarray") -> "np.ndarray":
-        """Convenience wrapper for inference with numpy arrays."""
-        import numpy as np
+    def architecture(self) -> dict:
+        return {
+            "input_dim": self.input_dim,
+            "hidden_dims": list(self.HIDDEN_DIMS),
+            "output_dim": self.OUTPUT_DIM,
+            "dropout": self.dropout,
+            "hidden_activation": "ReLU",
+            "output_activation": "Sigmoid",
+            "batch_norm": True,
+        }
+
+    def predict_numpy(self, features: np.ndarray) -> np.ndarray:
         self.eval()
         with torch.no_grad():
-            x = torch.FloatTensor(features)
+            x = torch.as_tensor(np.asarray(features, dtype=np.float32))
             if x.dim() == 1:
                 x = x.unsqueeze(0)
-            out = self(x).squeeze().numpy()
+            out = self(x).numpy()
         return out

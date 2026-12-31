@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Adaptive Sensor Fusion: a robot guessing where it is</title>
+  <meta name="description" content="A small robot, four cheap sensors, and a 3D lab where you can break them and watch it get lost. Built on a simulation study by Samuel Asefa.">
+  <link rel="canonical" href="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/">
+  <meta name="author" content="Samuel Asefa">
+  <meta name="theme-color" content="#0c4a3a">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/">
+  <meta property="og:title" content="This robot is guessing where it is">
+  <meta property="og:description" content="Break its sensors in 3D and see how lost it gets.">
+  <meta property="og:image" content="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="modulepreload" href="vendor/three.min.js">
+</head>
+<body>
+  <header class="nav">
+    <a href="./">Adaptive Sensor Fusion</a>
+    <nav aria-label="Main"><a href="#sensors">Sensors</a><a href="#network">Network</a><a href="#results">Results</a><a href="#steering">Steering</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
+    <a class="btn" href="lab/">Open the lab</a>
+  </header>
+  <main>
+    <div class="run">
+      <div class="stage" aria-hidden="true"><canvas id="room"></canvas><div id="tags"></div></div>
+      <div class="panels">
+        <section class="panel hero" data-scene="hero"><div>
+          <h1>This robot is guessing where it is</h1>
+          <p>It has four cheap sensors, and every one of them is a little wrong. Mess with them and see how lost it gets.</p>
+          <a class="btn big" href="lab/">Open the lab</a>
+        </div></section>
+        <section class="panel" data-scene="wheels" id="sensors"><div>
+          <h2>Wheels and a gyro</h2>
+          <p>A slotted disc on each wheel tells the robot how far it rolled, and a gyro chip tells it how much it turned. Add those up 20 times a second and you get a position.</p>
+          <p>The small mistakes get added up too. The gray robot shows where the wheels and gyro think it is.</p>
+        </div></section>
+        <section class="panel" data-scene="sonar"><div>
+          <h2>Sonar</h2>
+          <p>Those two silver cans click and wait for the echo, which gives the distance to the wall in front, up to 4 meters.</p>
+          <p>Sometimes the sound bounces around first, and the reading comes back wrong by as much as 60 cm.</p>
+        </div></section>
+        <section class="panel" data-scene="camera"><div>
+          <h2>A camera</h2>
+          <p>It looks for the printed tags on the walls and works out its position from them. Every yellow dot on the floor is one of those fixes.</p>
+          <p>With good light the dots stay close together. Dim the lights and they spread out.</p>
+        </div></section>
+        <section class="panel" data-scene="blend"><div>
+          <h2>The filter mixes all four</h2>
+          <p>A Kalman filter keeps one running guess and nudges it with every new reading. How big the nudge is depends on how much it trusts that sensor.</p>
+          <ul class="now" data-now="normal"><li class="dead_reckoning"><span class="dot"></span>Wheels and gyro<b>0 cm</b></li><li class="ekf"><span class="dot"></span>All four mixed<b>0 cm</b></li></ul>
+        </div></section>
+        <section class="panel" data-scene="dark"><div>
+          <h2>Then everything breaks</h2>
+          <p>This is the hardest test. Within 15 seconds the wheels slip, the gyro drifts and the lights go out, and the filter is still using the trust settings from when it all worked.</p>
+          <div class="faults"><div style="--a:3;--b:7"><span>Wheels slip</span><i></i></div><div style="--a:5;--b:9"><span>Gyro drifts</span><i></i></div><div style="--a:8;--b:12"><span>Camera blind</span><i></i></div></div>
+          <ul class="now" data-now="severe"><li class="dead_reckoning"><span class="dot"></span>Wheels and gyro<b>0 cm</b></li><li class="ekf"><span class="dot"></span>Kalman filter<b>0 cm</b></li><li class="filter_trained"><span class="dot"></span>New network<b>0 cm</b></li></ul>
+        </div></section>
+        <section class="panel" data-scene="cloud"><div>
+          <h2>The same test, 500 times</h2>
+          <p>The robot marks where it really was. Each dot is where it thought it was in one of the runs.</p>
+          <div class="faults"><div style="--a:3;--b:7"><span>Wheels slip</span><i></i></div><div style="--a:5;--b:9"><span>Gyro drifts</span><i></i></div><div style="--a:8;--b:12"><span>Camera blind</span><i></i></div></div>
+        </div></section>
+      </div>
+    </div>
+
+    <section class="lesson" id="network">
+      <h2>I trained the same network twice</h2>
+      <p class="lead">It reads 12 numbers from the sensors 20 times a second and tells the filter how much to trust each one. Both versions have the same inputs and the same layer sizes. I just trained them on different things.</p>
+      <div class="two">
+        <article class="ml_adaptive">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Each reading scored separately"><rect width="640" height="300" fill="#fbf0d6"/><g id="gradeArt"></g></svg>
+          <h3>Old network: score every reading</h3>
+          <p>It learned to score each reading by how wrong it was, so the filter could lean on the good ones. In the hardest test it did worse than using no network.</p>
+          <strong class="fig"><span data-r="severe.ml_adaptive">16.1</span><small>cm off</small></strong>
+          <p>The plain Kalman filter was <span data-r="severe.ekf">10.6</span> cm off.</p>
+        </article>
+        <article class="filter_trained">
+          <svg viewBox="0 0 640 300" role="img" aria-label="The error over a whole drive sent back to the start"><rect width="640" height="300" fill="#fde8df"/><g id="steerArt"></g></svg>
+          <h3>New network: score the whole drive</h3>
+          <p>This one ran the full drive, measured how far off the guess was the whole way, and got that error sent back through all 250 steps of the filter. It could see what its choices did later on.</p>
+          <strong class="fig"><span data-r="severe.filter_trained">4.6</span><small>cm off</small></strong>
+          <p>Same test, same sensor readings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <div class="head"><h2>Seven tests, 500 runs each</h2><p class="lead">I didn’t use any of these runs for training or tuning, and every method got the exact same sensor readings. Shorter bars are better.</p></div>
+      <div class="board"><div class="tests" role="group" aria-label="Test"></div><div><div class="bars"></div><p class="verdict" aria-live="polite"></p></div></div>
+    </section>
+
+    <section class="fooled" id="why">
+      <div><h2>The gyro fooled the old network</h2><p class="lead">One gyro reading is barely wrong, so scored by itself it looks fine, and the old network kept using it. Over a full drive those small errors add up and the robot ends up facing the wrong way. The new network caught that and pretty much stopped listening to the gyro.</p></div>
+      <div class="swap" id="swap"></div>
+      <p class="note">To check this, I swapped one setting between them: how much to trust the gyro. That explains most of the gap. These are averages over 200 runs of the hardest test.</p>
+    </section>
+
+    <section class="learned">
+      <div><h2>It figured out the camera on its own</h2><p>The fewer tags the camera sees, the worse its position gets. The simulator has an exact formula for that, and I never gave it to the network. The new one still landed within about a centimeter of it.</p><p>It also picked up on bad echoes and learned to ignore them.</p></div>
+      <div><canvas id="curve" role="img" aria-label="Camera error against the number of points in view: the real formula, and what each network worked out"></canvas><ul class="key"><li><span class="dot" style="--c:#11201b"></span>The real formula</li><li class="filter_trained"><span class="dot"></span>New network</li><li class="ml_adaptive"><span class="dot"></span>Old network</li></ul></div>
+    </section>
+
+    <section class="steering" id="steering">
+      <div class="head"><h2>Letting the guess drive</h2><p class="lead">Up to here the robot followed fixed commands. In this test it steers itself around a loop for two minutes using only its own guess, so a bad guess takes it off the line. Each square is one drive, and the filled ones hit a wall.</p></div>
+      <div class="pick" role="group" aria-label="What is broken"></div>
+      <div class="drives" id="drives"></div>
+      <a class="btn big" href="lab/">Try it in the lab</a>
+    </section>
+
+    <section class="limits" id="limits">
+      <h2>What I haven’t shown</h2>
+      <dl>
+        <div><dt>No real robot yet</dt><dd>This is all a simulation, with simplified sensors and an empty room. A real floor and a real camera will be messier.</dd></div>
+        <div><dt>Losing the camera still hurts</dt><dd id="cameraText"></dd></div>
+        <div><dt>Tuning gets most of the way</dt><dd id="tunedText"></dd></div>
+        <div><dt>Gyro drift has a classic fix</dt><dd>A filter can estimate the gyro’s drift while it runs. I haven’t compared against one that does, and it would be harder to beat.</dd></div>
+        <div><dt>It only knows this robot</dt><dd>The gyro failed a lot in training, so the network gave up on it. With a better gyro that would be a waste, and I’d have to train it again.</dd></div>
+        <div><dt>One surprise so far</dt><dd>Only one test used a path and a fault it had never seen. It did well there, but that’s a single case.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrong"><div>
+      <div><h2>My first version was wrong</h2><p>The original filter compared the wheel readings to the wrong quantity and measured echoes from the wrong spot. Some runs ended up off by more than the width of the room, and just counting wheel turns beat it.</p><p>I tracked down the mistakes, fixed them, reran everything and pulled the old numbers.</p><p><a href="https://github.com/samuel-asefa/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/blob/main/RESEARCH_CORRECTIONS.md">See every mistake and fix</a></p></div>
+      <div class="before"><div style="--w:100"><span>Kalman filter, first version</span><i></i><b>241 cm</b></div><div class="good" style="--w:.7"><span>Kalman filter, fixed</span><i></i><b><span data-r="normal.ekf">1.8</span> cm</b></div></div>
+    </div></section>
+
+    <section class="go"><h2>Go break something</h2><a class="btn big" href="lab/">Open the lab</a></section>
+
+    <section class="code" id="code">
+      <div><h2>Run it yourself</h2><p>The filters on this page are JavaScript copies of the Python ones, and the tests check that they give the same answers at every step.</p></div>
+      <pre>pip install -r requirements.txt
+python train_filter_network.py
+python run_filter_study.py
+python explain_filter_network.py
+python export_site_data.py</pre>
+    </section>
+  </main>
+  <footer><span>Samuel Asefa</span><a href="https://github.com/samuel-asefa/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots">Code on GitHub</a><a href="https://github.com/samuel-asefa/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/blob/main/FILTER_STUDY.md">Full study</a><a href="https://roboroute.vercel.app">RoboRoute</a></footer>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

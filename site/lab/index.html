@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sensor fusion lab</title>
+  <meta name="description" content="Slip the wheels, drift the gyro, turn off the lights, and watch six methods try to keep track of the robot. It all runs live in your browser.">
+  <link rel="canonical" href="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/lab/">
+  <meta name="theme-color" content="#f3f6f4">
+  <meta property="og:title" content="Sensor fusion lab">
+  <meta property="og:description" content="Break a robot’s sensors in 3D and see how lost it gets.">
+  <meta property="og:image" content="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/lab.css">
+  <link rel="modulepreload" href="../vendor/three.min.js">
+</head>
+<body>
+  <h1 class="sr">Sensor fusion lab</h1>
+  <div class="view"><ul class="mini" aria-hidden="true"></ul><canvas id="room" tabindex="0" aria-label="3D test room"></canvas><p class="how"></p></div>
+  <a class="chip back" href="../"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5"/></svg><span>Adaptive Sensor Fusion</span></a>
+  <div class="chip seg views" role="group" aria-label="View"><button data-view="orbit" aria-pressed="true">3D</button><button data-view="top">Top</button><button data-view="follow">Follow</button><button data-view="eye">Robot’s eye</button><button id="move" aria-pressed="false" aria-label="Drag to move the view" title="Drag to move the view"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M7.8 4.7L10 2.5l2.2 2.2M7.8 15.3l2.2 2.2 2.2-2.2M4.7 7.8L2.5 10l2.2 2.2M15.3 7.8l2.2 2.2-2.2 2.2"/></svg></button></div>
+  <div class="chip seg clock"><output id="time">0.0 s</output><button id="play">Pause</button><button id="speed" aria-label="Speed 1 times">1×</button><button id="again">Restart</button></div>
+
+  <section class="card break" aria-labelledby="breakTitle">
+    <h2 id="breakTitle">Break a sensor</h2>
+    <label class="switch"><span>Wheels slip<small>They lose some distance</small></span><input type="checkbox" id="slip"><i></i></label>
+    <label class="switch"><span>Gyro drifts<small>Its zero slowly wanders off</small></span><input type="checkbox" id="drift"><i></i></label>
+    <label class="switch"><span>Bad echoes<small>Wrong 6 times out of 10</small></span><input type="checkbox" id="echo"><i></i></label>
+    <div class="light"><label for="light">Lights</label><output id="lightOut">On</output><input type="range" id="light" min="0" max="100" value="100"></div>
+    <fieldset class="seg"><legend>Background noise</legend><button data-noise="normal" aria-pressed="true">Low</button><button data-noise="moderate">Medium</button><button data-noise="severe">High</button></fieldset>
+    <button class="btn" id="all">Break everything</button>
+  </section>
+
+  <section class="card score" aria-labelledby="scoreTitle">
+    <h2 id="scoreTitle">How far off they are</h2>
+    <ul id="methods"></ul>
+    <div class="steer"><label for="steer">Who’s driving?</label><select id="steer"></select><p id="hint"></p></div>
+    <div class="trust"><h3>What the new network trusts<small>Compared to the filter’s normal settings</small></h3><div id="trust"></div></div>
+  </section>
+
+  <div class="card strip"><canvas id="strip" role="img" aria-label="Error of each method over the last 30 seconds"></canvas></div>
+  <div class="pad" hidden><button data-key="up" aria-label="Forward"></button><button data-key="left" aria-label="Turn left"></button><button data-key="down" aria-label="Back"></button><button data-key="right" aria-label="Turn right"></button></div>
+  <div class="crash" role="alert" hidden><h2></h2><p></p><button class="btn">Try again</button></div>
+  <script type="module" src="../js/lab.js"></script>
+</body>
+</html>

@@ -1,44 +1,675 @@
 {
+  "run_id": "0d9974ec031b51dc",
+  "protocol_version": "2026-10-31.1",
+  "mode": "full",
+  "definition": {
+    "threshold_m": 0.15,
+    "exploratory_threshold_m": 0.05,
+    "exploratory_threshold_note": "added after the smoke run showed that corrected fusion errors rarely reach 0.15 m; fixed before the full evaluation and reported as exploratory",
+    "breach": "first sample after fault onset with position error above the threshold (diverged runs are 'invalid')",
+    "sustained_recovery": "first sample after the breach that starts 20 consecutive samples (1.0 s) at or below the threshold",
+    "recovery_duration": "measured from the breach (loss of accuracy), not from fault removal",
+    "outcomes": {
+      "no_breach": "error never exceeded the threshold after onset",
+      "recovered": "breach followed by sustained recovery",
+      "not_recovered": "breach without sustained recovery before the trial ended",
+      "invalid": "estimator diverged"
+    }
+  },
+  "scenarios": {
     "wheel_slip": {
+      "primary_threshold_0.15m": {
+        "dead_reckoning": {
+          "n_trials": 100,
+          "n_no_breach": 10,
+          "n_recovered": 9,
+          "n_not_recovered": 81,
+          "n_invalid": 0,
+          "n_breached": 90,
+          "recovered_fraction_of_breached": 0.1,
+          "n_above_threshold_at_onset": 13,
+          "recovery_duration_from_breach_s": {
+            "n": 9,
+            "mean": 2.1999999999999997,
+            "median": 1.1999999999999993,
+            "sd": 1.9520822216289975,
+            "min": 0.5499999999999989,
+            "max": 6.550000000000001
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 9,
+            "mean": -0.21111111111111056,
+            "median": 0.40000000000000036,
+            "n_recovered_before_fault_removal": 4
+          }
+        },
         "ekf": {
-            "mean_recovery_s": NaN,
-            "std_recovery_s": NaN
+          "n_trials": 100,
+          "n_no_breach": 100,
+          "n_recovered": 0,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 0,
+          "recovered_fraction_of_breached": null,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
         },
         "adaptive_ekf": {
-            "mean_recovery_s": NaN,
-            "std_recovery_s": NaN
+          "n_trials": 100,
+          "n_no_breach": 100,
+          "n_recovered": 0,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 0,
+          "recovered_fraction_of_breached": null,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
         },
         "ml_adaptive": {
-            "mean_recovery_s": NaN,
-            "std_recovery_s": NaN
+          "n_trials": 100,
+          "n_no_breach": 100,
+          "n_recovered": 0,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 0,
+          "recovered_fraction_of_breached": null,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
+        },
+        "ekf_gated": {
+          "n_trials": 100,
+          "n_no_breach": 100,
+          "n_recovered": 0,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 0,
+          "recovered_fraction_of_breached": null,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
         }
+      },
+      "exploratory_threshold_0.05m": {
+        "dead_reckoning": {
+          "n_trials": 100,
+          "n_no_breach": 0,
+          "n_recovered": 9,
+          "n_not_recovered": 91,
+          "n_invalid": 0,
+          "n_breached": 100,
+          "recovered_fraction_of_breached": 0.09,
+          "n_above_threshold_at_onset": 74,
+          "recovery_duration_from_breach_s": {
+            "n": 9,
+            "mean": 1.2555555555555553,
+            "median": 0.8499999999999996,
+            "sd": 0.8300769709959299,
+            "min": 0.1999999999999993,
+            "max": 2.25
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 9,
+            "mean": -3.5555555555555554,
+            "median": -3.5,
+            "n_recovered_before_fault_removal": 9
+          }
+        },
+        "ekf": {
+          "n_trials": 100,
+          "n_no_breach": 93,
+          "n_recovered": 6,
+          "n_not_recovered": 1,
+          "n_invalid": 0,
+          "n_breached": 7,
+          "recovered_fraction_of_breached": 0.8571428571428571,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 6,
+            "mean": 0.941666666666667,
+            "median": 0.9249999999999998,
+            "sd": 0.6952817174834004,
+            "min": 0.05000000000000071,
+            "max": 1.950000000000001
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 6,
+            "mean": -0.6166666666666659,
+            "median": -0.1999999999999993,
+            "n_recovered_before_fault_removal": 4
+          }
+        },
+        "adaptive_ekf": {
+          "n_trials": 100,
+          "n_no_breach": 89,
+          "n_recovered": 4,
+          "n_not_recovered": 7,
+          "n_invalid": 0,
+          "n_breached": 11,
+          "recovered_fraction_of_breached": 0.36363636363636365,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 4,
+            "mean": 0.33750000000000036,
+            "median": 0.375,
+            "sd": 0.20966242709015198,
+            "min": 0.05000000000000071,
+            "max": 0.5500000000000007
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 4,
+            "mean": 0.8250000000000011,
+            "median": 1.0000000000000009,
+            "n_recovered_before_fault_removal": 1
+          }
+        },
+        "ml_adaptive": {
+          "n_trials": 100,
+          "n_no_breach": 89,
+          "n_recovered": 8,
+          "n_not_recovered": 3,
+          "n_invalid": 0,
+          "n_breached": 11,
+          "recovered_fraction_of_breached": 0.7272727272727273,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 8,
+            "mean": 0.89375,
+            "median": 0.7999999999999998,
+            "sd": 0.7848737387085174,
+            "min": 0.05000000000000071,
+            "max": 2.0999999999999996
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 8,
+            "mean": -0.34374999999999967,
+            "median": 0.0,
+            "n_recovered_before_fault_removal": 3
+          }
+        },
+        "ekf_gated": {
+          "n_trials": 100,
+          "n_no_breach": 93,
+          "n_recovered": 6,
+          "n_not_recovered": 1,
+          "n_invalid": 0,
+          "n_breached": 7,
+          "recovered_fraction_of_breached": 0.8571428571428571,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 6,
+            "mean": 0.9000000000000007,
+            "median": 0.875,
+            "sd": 0.73348483283569,
+            "min": 0.05000000000000071,
+            "max": 1.8500000000000014
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 6,
+            "mean": -0.949999999999999,
+            "median": -0.42499999999999893,
+            "n_recovered_before_fault_removal": 5
+          }
+        }
+      }
     },
     "imu_drift": {
+      "primary_threshold_0.15m": {
+        "dead_reckoning": {
+          "n_trials": 100,
+          "n_no_breach": 2,
+          "n_recovered": 9,
+          "n_not_recovered": 89,
+          "n_invalid": 0,
+          "n_breached": 98,
+          "recovered_fraction_of_breached": 0.09183673469387756,
+          "n_above_threshold_at_onset": 6,
+          "recovery_duration_from_breach_s": {
+            "n": 9,
+            "mean": 3.083333333333334,
+            "median": 3.200000000000001,
+            "sd": 2.340806484953423,
+            "min": 0.10000000000000053,
+            "max": 7.1000000000000005
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 9,
+            "mean": -2.6611111111111105,
+            "median": -2.9499999999999993,
+            "n_recovered_before_fault_removal": 7
+          }
+        },
         "ekf": {
-            "mean_recovery_s": 10.500000000000071,
-            "std_recovery_s": 0.4650268809434635
+          "n_trials": 100,
+          "n_no_breach": 91,
+          "n_recovered": 1,
+          "n_not_recovered": 8,
+          "n_invalid": 0,
+          "n_breached": 9,
+          "recovered_fraction_of_breached": 0.1111111111111111,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 1,
+            "mean": 0.34999999999999964,
+            "median": 0.34999999999999964,
+            "sd": null,
+            "min": 0.34999999999999964,
+            "max": 0.34999999999999964
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 1,
+            "mean": 0.20000000000000107,
+            "median": 0.20000000000000107,
+            "n_recovered_before_fault_removal": 0
+          }
         },
         "adaptive_ekf": {
-            "mean_recovery_s": 10.45000000000007,
-            "std_recovery_s": 0.4669047011971567
+          "n_trials": 100,
+          "n_no_breach": 45,
+          "n_recovered": 1,
+          "n_not_recovered": 54,
+          "n_invalid": 0,
+          "n_breached": 55,
+          "recovered_fraction_of_breached": 0.01818181818181818,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 1,
+            "mean": 0.3000000000000007,
+            "median": 0.3000000000000007,
+            "sd": null,
+            "min": 0.3000000000000007,
+            "max": 0.3000000000000007
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 1,
+            "mean": 1.5500000000000007,
+            "median": 1.5500000000000007,
+            "n_recovered_before_fault_removal": 0
+          }
         },
         "ml_adaptive": {
-            "mean_recovery_s": 10.925000000000077,
-            "std_recovery_s": 0.07500000000000107
+          "n_trials": 100,
+          "n_no_breach": 73,
+          "n_recovered": 3,
+          "n_not_recovered": 24,
+          "n_invalid": 0,
+          "n_breached": 27,
+          "recovered_fraction_of_breached": 0.1111111111111111,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 3,
+            "mean": 1.8500000000000003,
+            "median": 1.75,
+            "sd": 0.953939201416945,
+            "min": 0.9500000000000011,
+            "max": 2.8499999999999996
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 3,
+            "mean": 1.150000000000001,
+            "median": 1.6000000000000014,
+            "n_recovered_before_fault_removal": 0
+          }
+        },
+        "ekf_gated": {
+          "n_trials": 100,
+          "n_no_breach": 72,
+          "n_recovered": 0,
+          "n_not_recovered": 28,
+          "n_invalid": 0,
+          "n_breached": 28,
+          "recovered_fraction_of_breached": 0.0,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
         }
+      },
+      "exploratory_threshold_0.05m": {
+        "dead_reckoning": {
+          "n_trials": 100,
+          "n_no_breach": 0,
+          "n_recovered": 12,
+          "n_not_recovered": 88,
+          "n_invalid": 0,
+          "n_breached": 100,
+          "recovered_fraction_of_breached": 0.12,
+          "n_above_threshold_at_onset": 82,
+          "recovery_duration_from_breach_s": {
+            "n": 12,
+            "mean": 2.691666666666667,
+            "median": 1.725,
+            "sd": 2.477887051990918,
+            "min": 0.20000000000000018,
+            "max": 6.6000000000000005
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 12,
+            "mean": -5.054166666666666,
+            "median": -5.625,
+            "n_recovered_before_fault_removal": 12
+          }
+        },
+        "ekf": {
+          "n_trials": 100,
+          "n_no_breach": 23,
+          "n_recovered": 26,
+          "n_not_recovered": 51,
+          "n_invalid": 0,
+          "n_breached": 77,
+          "recovered_fraction_of_breached": 0.33766233766233766,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 26,
+            "mean": 1.2134615384615386,
+            "median": 0.875,
+            "sd": 1.1091039349229355,
+            "min": 0.04999999999999982,
+            "max": 3.8000000000000007
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 26,
+            "mean": -0.9596153846153839,
+            "median": -0.2499999999999991,
+            "n_recovered_before_fault_removal": 14
+          }
+        },
+        "adaptive_ekf": {
+          "n_trials": 100,
+          "n_no_breach": 13,
+          "n_recovered": 9,
+          "n_not_recovered": 78,
+          "n_invalid": 0,
+          "n_breached": 87,
+          "recovered_fraction_of_breached": 0.10344827586206896,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 9,
+            "mean": 1.4111111111111114,
+            "median": 0.7000000000000011,
+            "sd": 1.2305430147341905,
+            "min": 0.05000000000000071,
+            "max": 3.299999999999999
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 9,
+            "mean": -1.4055555555555546,
+            "median": -1.049999999999999,
+            "n_recovered_before_fault_removal": 5
+          }
+        },
+        "ml_adaptive": {
+          "n_trials": 100,
+          "n_no_breach": 18,
+          "n_recovered": 17,
+          "n_not_recovered": 65,
+          "n_invalid": 0,
+          "n_breached": 82,
+          "recovered_fraction_of_breached": 0.2073170731707317,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 17,
+            "mean": 1.9852941176470589,
+            "median": 1.5,
+            "sd": 1.7021828546276205,
+            "min": 0.049999999999998934,
+            "max": 6.1
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 17,
+            "mean": -0.11176470588235243,
+            "median": 0.6000000000000014,
+            "n_recovered_before_fault_removal": 7
+          }
+        },
+        "ekf_gated": {
+          "n_trials": 100,
+          "n_no_breach": 20,
+          "n_recovered": 28,
+          "n_not_recovered": 52,
+          "n_invalid": 0,
+          "n_breached": 80,
+          "recovered_fraction_of_breached": 0.35,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 28,
+            "mean": 1.5553571428571427,
+            "median": 0.7999999999999998,
+            "sd": 1.666907720663129,
+            "min": 0.049999999999998934,
+            "max": 6.65
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 28,
+            "mean": -0.41964285714285643,
+            "median": 0.1750000000000007,
+            "n_recovered_before_fault_removal": 13
+          }
+        }
+      }
     },
     "camera_failure": {
+      "primary_threshold_0.15m": {
+        "dead_reckoning": {
+          "n_trials": 100,
+          "n_no_breach": 23,
+          "n_recovered": 13,
+          "n_not_recovered": 64,
+          "n_invalid": 0,
+          "n_breached": 77,
+          "recovered_fraction_of_breached": 0.16883116883116883,
+          "n_above_threshold_at_onset": 12,
+          "recovery_duration_from_breach_s": {
+            "n": 13,
+            "mean": 2.565384615384616,
+            "median": 1.700000000000001,
+            "sd": 2.3836583066951778,
+            "min": 0.049999999999998934,
+            "max": 6.15
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 13,
+            "mean": -1.7461538461538453,
+            "median": -1.0,
+            "n_recovered_before_fault_removal": 11
+          }
+        },
         "ekf": {
-            "mean_recovery_s": NaN,
-            "std_recovery_s": NaN
+          "n_trials": 100,
+          "n_no_breach": 100,
+          "n_recovered": 0,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 0,
+          "recovered_fraction_of_breached": null,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
         },
         "adaptive_ekf": {
-            "mean_recovery_s": NaN,
-            "std_recovery_s": NaN
+          "n_trials": 100,
+          "n_no_breach": 98,
+          "n_recovered": 2,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 2,
+          "recovered_fraction_of_breached": 1.0,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 2,
+            "mean": 0.15000000000000036,
+            "median": 0.15000000000000036,
+            "sd": 0.141421356237309,
+            "min": 0.05000000000000071,
+            "max": 0.25
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 2,
+            "mean": 0.05000000000000071,
+            "median": 0.05000000000000071,
+            "n_recovered_before_fault_removal": 0
+          }
         },
         "ml_adaptive": {
-            "mean_recovery_s": NaN,
-            "std_recovery_s": NaN
+          "n_trials": 100,
+          "n_no_breach": 100,
+          "n_recovered": 0,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 0,
+          "recovered_fraction_of_breached": null,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": null,
+          "recovery_time_minus_fault_removal_s": null
+        },
+        "ekf_gated": {
+          "n_trials": 100,
+          "n_no_breach": 99,
+          "n_recovered": 1,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 1,
+          "recovered_fraction_of_breached": 1.0,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 1,
+            "mean": 0.25,
+            "median": 0.25,
+            "sd": null,
+            "min": 0.25,
+            "max": 0.25
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 1,
+            "mean": 0.05000000000000071,
+            "median": 0.05000000000000071,
+            "n_recovered_before_fault_removal": 0
+          }
         }
+      },
+      "exploratory_threshold_0.05m": {
+        "dead_reckoning": {
+          "n_trials": 100,
+          "n_no_breach": 0,
+          "n_recovered": 15,
+          "n_not_recovered": 85,
+          "n_invalid": 0,
+          "n_breached": 100,
+          "recovered_fraction_of_breached": 0.15,
+          "n_above_threshold_at_onset": 79,
+          "recovery_duration_from_breach_s": {
+            "n": 15,
+            "mean": 2.4899999999999998,
+            "median": 2.0999999999999996,
+            "sd": 1.6304250103226812,
+            "min": 0.25,
+            "max": 5.250000000000001
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 15,
+            "mean": -3.8133333333333326,
+            "median": -4.35,
+            "n_recovered_before_fault_removal": 15
+          }
+        },
+        "ekf": {
+          "n_trials": 100,
+          "n_no_breach": 37,
+          "n_recovered": 63,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 63,
+          "recovered_fraction_of_breached": 1.0,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 63,
+            "mean": 1.685714285714286,
+            "median": 1.1000000000000014,
+            "sd": 1.4817281913966962,
+            "min": 0.04999999999999982,
+            "max": 5.95
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 63,
+            "mean": -1.123809523809523,
+            "median": 0.05000000000000071,
+            "n_recovered_before_fault_removal": 24
+          }
+        },
+        "adaptive_ekf": {
+          "n_trials": 100,
+          "n_no_breach": 47,
+          "n_recovered": 52,
+          "n_not_recovered": 1,
+          "n_invalid": 0,
+          "n_breached": 53,
+          "recovered_fraction_of_breached": 0.9811320754716981,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 52,
+            "mean": 2.154807692307693,
+            "median": 1.7250000000000005,
+            "sd": 1.569446624575251,
+            "min": 0.04999999999999982,
+            "max": 4.9
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 52,
+            "mean": -0.3692307692307686,
+            "median": 0.15000000000000036,
+            "n_recovered_before_fault_removal": 7
+          }
+        },
+        "ml_adaptive": {
+          "n_trials": 100,
+          "n_no_breach": 44,
+          "n_recovered": 56,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 56,
+          "recovered_fraction_of_breached": 1.0,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 56,
+            "mean": 1.6625,
+            "median": 1.2000000000000006,
+            "sd": 1.5558175284454736,
+            "min": 0.049999999999998934,
+            "max": 5.650000000000001
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 56,
+            "mean": -0.8580357142857137,
+            "median": 0.10000000000000142,
+            "n_recovered_before_fault_removal": 14
+          }
+        },
+        "ekf_gated": {
+          "n_trials": 100,
+          "n_no_breach": 42,
+          "n_recovered": 58,
+          "n_not_recovered": 0,
+          "n_invalid": 0,
+          "n_breached": 58,
+          "recovered_fraction_of_breached": 1.0,
+          "n_above_threshold_at_onset": 0,
+          "recovery_duration_from_breach_s": {
+            "n": 58,
+            "mean": 1.85,
+            "median": 1.6499999999999995,
+            "sd": 1.4282549774818762,
+            "min": 0.049999999999998934,
+            "max": 4.7
+          },
+          "recovery_time_minus_fault_removal_s": {
+            "n": 58,
+            "mean": -0.738793103448275,
+            "median": 0.10000000000000142,
+            "n_recovered_before_fault_removal": 14
+          }
+        }
+      }
     }
+  }
 }

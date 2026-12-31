@@ -1,0 +1,43 @@
+{
+  "run_id": "0d9974ec031b51dc",
+  "created_utc": "2026-10-31T20:18:54+00:00",
+  "model_sha256": "0e2b3ae511f8b47020abcb041bc7a7c1619db4d6162623c788fa074e08d20ded",
+  "inputs": {
+    "batch_summary": {
+      "path": "results/batch_summary.json",
+      "sha256": "b0b052e17ff4ada4ec91c512cf93f8bb57654c1d90cc0bafd90690aeeb0d7810"
+    },
+    "wheel_slip": {
+      "path": "results/single_trial_wheel_slip.json",
+      "sha256": "4869997be8d2a63b18b6011f63e4bfee39f40e1a16b58a188e18a4d3955a9922"
+    },
+    "camera_failure": {
+      "path": "results/single_trial_camera_failure.json",
+      "sha256": "271f2a659623df2e89cee6df247a7843561630af469945f3a142227966e4b49b"
+    },
+    "protocol": {
+      "path": "results/protocol.json",
+      "sha256": "878a9e286cca86b1eb6ef7ba2c9de6c9497ab7d699b4dfb13022ab71537c369b"
+    },
+    "model": {
+      "path": "models/confidence_net.pth",
+      "sha256": "0e2b3ae511f8b47020abcb041bc7a7c1619db4d6162623c788fa074e08d20ded"
+    }
+  },
+  "figures": {
+    "figures/fig_training_curves.png": "9f510fe6f564683db7302099de6e5c173135523453176b6914c2b78cb5b44092",
+    "figures/fig_training_curves.pdf": "3058de2d3770bca84dbf620bef1c142a0c86c9fc844076f891575e74e3ecfae6",
+    "figures/fig_rmse_comparison.png": "4f9a9edba659916cbf14f4d6845b85a96390c6661e021edf8ae11362d106cc3c",
+    "figures/fig_rmse_comparison.pdf": "aaec9cd01783e33f876ba350b2fa3253e80ed5b43fabec3e11886023d639d7b1",
+    "figures/fig_wheel_slip_error.png": "ae978964f1ccbcd07a14875b72878bdf545a4da1f5ad6b0b837decb9a6fa141c",
+    "figures/fig_wheel_slip_error.pdf": "4afa1ee62890880ae18c8246d49d7d26427f5cd216ac7850b2d75f1f66bd912e",
+    "figures/fig_camera_failure_error.png": "db58e16401e96abd3c1a9b4e15bbcae13d462d0967539fdd9e78895e7f04ea13",
+    "figures/fig_camera_failure_error.pdf": "57f0e494c0d09e7ca8b547738e8889dbf224982b64fb31ceef22b693368a8534",
+    "figures/fig_camera_failure_confidence.png": "cb7c56cf420268debb3de045d87974a20a24c46c6a9806afdb0f3959f2ab7f54",
+    "figures/fig_camera_failure_confidence.pdf": "5c8614ac9ee25750b9abce46414d0ee53fb6b472710e133eb18406f38e845864"
+  },
+  "illustrative_seeds": {
+    "wheel_slip": 42,
+    "camera_failure": 42
+  }
+}

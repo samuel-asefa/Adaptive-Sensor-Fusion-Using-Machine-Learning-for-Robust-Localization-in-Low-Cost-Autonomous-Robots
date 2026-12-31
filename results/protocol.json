@@ -1,0 +1,670 @@
+{
+  "run_id": "0d9974ec031b51dc",
+  "created_utc": "2026-10-31T20:14:19+00:00",
+  "protocol": {
+    "protocol_version": "2026-10-31.1",
+    "dt_s": 0.05,
+    "methods": [
+      "dead_reckoning",
+      "ekf",
+      "adaptive_ekf",
+      "ml_adaptive"
+    ],
+    "supplementary_methods": [
+      "ekf_gated"
+    ],
+    "gate_probability": 0.99,
+    "training": {
+      "episodes": {
+        "train": 280,
+        "val": 60,
+        "test": 60
+      },
+      "steps_per_episode": 250,
+      "episode_seed_base": {
+        "train": 1000000,
+        "val": 2000000,
+        "test": 3000000
+      },
+      "torch_seed": 20261031,
+      "epochs": 30,
+      "batch_size": 512,
+      "learning_rate": 0.001,
+      "patience": 12
+    },
+    "main": {
+      "scenarios": [
+        "normal",
+        "moderate",
+        "severe"
+      ],
+      "trials": 500,
+      "seed_base": {
+        "normal": 10000000,
+        "moderate": 11000000,
+        "severe": 12000000
+      }
+    },
+    "recovery": {
+      "scenarios": [
+        "wheel_slip",
+        "imu_drift",
+        "camera_failure"
+      ],
+      "trials": 100,
+      "seed_base": {
+        "wheel_slip": 20000000,
+        "imu_drift": 21000000,
+        "camera_failure": 22000000
+      },
+      "threshold_m": 0.15,
+      "exploratory_threshold_m": 0.05,
+      "exploratory_threshold_note": "added after the smoke run showed that corrected fusion errors rarely reach 0.15 m; fixed before the full evaluation and reported as exploratory",
+      "hold_s": 1.0
+    },
+    "heldout": {
+      "scenarios": [
+        "heldout_mixed"
+      ],
+      "trials": 100,
+      "seed_base": {
+        "heldout_mixed": 30000000
+      }
+    },
+    "illustrative": {
+      "wheel_slip": 42,
+      "camera_failure": 42,
+      "imu_drift": 42,
+      "normal": 123
+    },
+    "timing": {
+      "seed_base": 40000000,
+      "scenario": "severe",
+      "episodes": 22,
+      "warmup_episodes": 2,
+      "torch_threads": 1
+    },
+    "smoke": {
+      "seed_offset": 90000000,
+      "main_trials": 6,
+      "recovery_trials": 4,
+      "heldout_trials": 4,
+      "timing_episodes": 4
+    },
+    "comparisons": [
+      [
+        "ml_adaptive",
+        "ekf"
+      ],
+      [
+        "ml_adaptive",
+        "adaptive_ekf"
+      ],
+      [
+        "ml_adaptive",
+        "dead_reckoning"
+      ],
+      [
+        "adaptive_ekf",
+        "ekf"
+      ],
+      [
+        "ekf",
+        "dead_reckoning"
+      ]
+    ],
+    "mode": "full"
+  },
+  "model_path": "models/confidence_net.pth",
+  "model_sha256": "0e2b3ae511f8b47020abcb041bc7a7c1619db4d6162623c788fa074e08d20ded",
+  "source_combined_sha256": "eb968305b1e5ab898856c1fb708915a617efc24853e35fc6e1734c7298f5845b",
+  "git": {
+    "baseline_commit": "fa2e65611f969cd9ce21b09f2db96c19905cc5e9",
+    "branch": "main",
+    "working_tree_dirty": true,
+    "uncommitted_paths": [
+      "M README.md",
+      " D data/feat_mean.npy",
+      " D data/feat_std.npy",
+      " D data/features.npy",
+      " D data/targets.npy",
+      " M generate_figures.py",
+      " M models/confidence_net.pth",
+      " M models/eval_results.json",
+      " M run_simulation.py",
+      " M src/evaluation/__init__.py",
+      " M src/evaluation/statistics.py",
+      " M src/evaluation/visualizer.py",
+      " M src/fusion/__init__.py",
+      " M src/fusion/adaptive_ekf.py",
+      " M src/fusion/dead_reckoning.py",
+      " M src/fusion/ekf.py",
+      " M src/fusion/ml_adaptive_fusion.py",
+      " M src/ml/__init__.py",
+      " M src/ml/confidence_net.py",
+      " M src/ml/dataset.py",
+      " M src/ml/features.py",
+      " M src/ml/trainer.py",
+      " M src/robot/__init__.py",
+      " M src/robot/differential_drive.py",
+      " M src/robot/state.py",
+      " M src/sensors/camera.py",
+      " M src/sensors/encoder.py",
+      " M src/sensors/imu.py",
+      " M src/sensors/ultrasonic.py",
+      " M src/simulation/__init__.py",
+      " M src/simulation/environment.py",
+      " M src/simulation/runner.py",
+      " M src/simulation/scenario.py",
+      " M train.py",
+      "?? archive/",
+      "?? data/dataset.npz",
+      "?? data/episodes.json",
+      "?? data/noise_calibration.json",
+      "?? data/preprocessing.json",
+      "?? pytest.ini",
+      "?? reproduce.py",
+      "?? src/evaluation/recovery.py",
+      "?? src/evaluation/summary.py",
+      "?? src/evaluation/timing.py",
+      "?? src/fusion/models.py",
+      "?? src/geometry.py",
+      "?? src/ml/model_io.py",
+      "?? src/provenance.py",
+      "?? src/simulation/protocol.py",
+      "?? tests/"
+    ]
+  },
+  "noise_parameters": {
+    "r_encoder_m2": 2.5577878227121857e-05,
+    "r_imu_rad2_per_s2": 0.00025397701311866735,
+    "r_ultrasonic_m2": 0.004840091305319767,
+    "r_camera_m2_per_axis": 0.002323059893588807,
+    "actuator": {
+      "tau_s": 1.0,
+      "sigma_v": 0.03,
+      "sigma_omega": 0.05
+    },
+    "q_position_floor_m2": 1e-08,
+    "q_heading_floor_rad2": 1e-08,
+    "initial_position_std_m": 0.05,
+    "initial_heading_std_rad": 0.035,
+    "calibration": {
+      "source": "training partition, base condition 'normal', steps with no fault window or drift flag",
+      "episodes": 114,
+      "samples": {
+        "encoder": 21704,
+        "imu": 21704,
+        "ultrasonic": 14410,
+        "camera_axis_values": 43408
+      },
+      "statistic": "mean squared error against ground truth"
+    }
+  },
+  "scenarios": {
+    "normal": {
+      "name": "normal",
+      "base_scenario": "normal",
+      "trajectory": [
+        [
+          0.3,
+          0.0,
+          3.0
+        ],
+        [
+          0.3,
+          0.3,
+          2.0
+        ],
+        [
+          0.4,
+          0.0,
+          3.0
+        ],
+        [
+          0.3,
+          -0.3,
+          2.0
+        ],
+        [
+          0.3,
+          0.0,
+          3.0
+        ],
+        [
+          0.2,
+          0.5,
+          2.0
+        ]
+      ],
+      "initial_pose": [
+        0.8,
+        3.2,
+        -0.35
+      ],
+      "wheel_slip_window": null,
+      "camera_failure_window": null,
+      "imu_drift_window": null,
+      "ultrasonic_fault_window": null,
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "normal",
+        "slip_prob": 0.02,
+        "encoder_noise_std": 0.005,
+        "drift_step_prob": 0.0,
+        "reflection_prob": 0.03,
+        "lighting_range": [
+          0.8,
+          1.0
+        ],
+        "occlusion_range": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "moderate": {
+      "name": "moderate",
+      "base_scenario": "moderate",
+      "trajectory": [
+        [
+          0.3,
+          0.0,
+          3.0
+        ],
+        [
+          0.3,
+          0.3,
+          2.0
+        ],
+        [
+          0.4,
+          0.0,
+          3.0
+        ],
+        [
+          0.3,
+          -0.3,
+          2.0
+        ],
+        [
+          0.3,
+          0.0,
+          3.0
+        ],
+        [
+          0.2,
+          0.5,
+          2.0
+        ]
+      ],
+      "initial_pose": [
+        0.8,
+        3.2,
+        -0.35
+      ],
+      "wheel_slip_window": [
+        4.0,
+        7.0
+      ],
+      "camera_failure_window": null,
+      "imu_drift_window": null,
+      "ultrasonic_fault_window": null,
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "moderate",
+        "slip_prob": 0.08,
+        "encoder_noise_std": 0.01,
+        "drift_step_prob": 0.1,
+        "reflection_prob": 0.12,
+        "lighting_range": [
+          0.5,
+          0.85
+        ],
+        "occlusion_range": [
+          0.05,
+          0.3
+        ]
+      }
+    },
+    "severe": {
+      "name": "severe",
+      "base_scenario": "severe",
+      "trajectory": [
+        [
+          0.3,
+          0.0,
+          3.0
+        ],
+        [
+          0.3,
+          0.3,
+          2.0
+        ],
+        [
+          0.4,
+          0.0,
+          3.0
+        ],
+        [
+          0.3,
+          -0.3,
+          2.0
+        ],
+        [
+          0.3,
+          0.0,
+          3.0
+        ],
+        [
+          0.2,
+          0.5,
+          2.0
+        ]
+      ],
+      "initial_pose": [
+        0.8,
+        3.2,
+        -0.35
+      ],
+      "wheel_slip_window": [
+        3.0,
+        7.0
+      ],
+      "camera_failure_window": [
+        8.0,
+        12.0
+      ],
+      "imu_drift_window": [
+        5.0,
+        9.0
+      ],
+      "ultrasonic_fault_window": null,
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "severe",
+        "slip_prob": 0.2,
+        "encoder_noise_std": 0.02,
+        "drift_step_prob": 0.35,
+        "reflection_prob": 0.25,
+        "lighting_range": [
+          0.1,
+          0.55
+        ],
+        "occlusion_range": [
+          0.15,
+          0.75
+        ]
+      }
+    },
+    "wheel_slip": {
+      "name": "wheel_slip",
+      "base_scenario": "normal",
+      "trajectory": [
+        [
+          0.3,
+          0.0,
+          5.0
+        ],
+        [
+          0.3,
+          0.3,
+          3.0
+        ],
+        [
+          0.4,
+          0.0,
+          4.0
+        ],
+        [
+          0.2,
+          -0.3,
+          3.0
+        ]
+      ],
+      "initial_pose": [
+        0.9,
+        3.2,
+        -0.4
+      ],
+      "wheel_slip_window": [
+        5.0,
+        10.0
+      ],
+      "camera_failure_window": null,
+      "imu_drift_window": null,
+      "ultrasonic_fault_window": null,
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "normal",
+        "slip_prob": 0.02,
+        "encoder_noise_std": 0.005,
+        "drift_step_prob": 0.0,
+        "reflection_prob": 0.03,
+        "lighting_range": [
+          0.8,
+          1.0
+        ],
+        "occlusion_range": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "imu_drift": {
+      "name": "imu_drift",
+      "base_scenario": "normal",
+      "trajectory": [
+        [
+          0.3,
+          0.2,
+          5.0
+        ],
+        [
+          0.3,
+          -0.2,
+          4.0
+        ],
+        [
+          0.4,
+          0.0,
+          3.0
+        ],
+        [
+          0.2,
+          0.4,
+          3.0
+        ]
+      ],
+      "initial_pose": [
+        0.9,
+        3.3,
+        -0.6
+      ],
+      "wheel_slip_window": null,
+      "camera_failure_window": null,
+      "imu_drift_window": [
+        4.0,
+        12.0
+      ],
+      "ultrasonic_fault_window": null,
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "normal",
+        "slip_prob": 0.02,
+        "encoder_noise_std": 0.005,
+        "drift_step_prob": 0.0,
+        "reflection_prob": 0.03,
+        "lighting_range": [
+          0.8,
+          1.0
+        ],
+        "occlusion_range": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "camera_failure": {
+      "name": "camera_failure",
+      "base_scenario": "normal",
+      "trajectory": [
+        [
+          0.3,
+          0.0,
+          5.0
+        ],
+        [
+          0.3,
+          0.3,
+          3.0
+        ],
+        [
+          0.4,
+          -0.1,
+          4.0
+        ],
+        [
+          0.2,
+          0.0,
+          3.0
+        ]
+      ],
+      "initial_pose": [
+        0.85,
+        3.5,
+        -0.6
+      ],
+      "wheel_slip_window": null,
+      "camera_failure_window": [
+        5.0,
+        12.0
+      ],
+      "imu_drift_window": null,
+      "ultrasonic_fault_window": null,
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "normal",
+        "slip_prob": 0.02,
+        "encoder_noise_std": 0.005,
+        "drift_step_prob": 0.0,
+        "reflection_prob": 0.03,
+        "lighting_range": [
+          0.8,
+          1.0
+        ],
+        "occlusion_range": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "heldout_mixed": {
+      "name": "heldout_mixed",
+      "base_scenario": "moderate",
+      "trajectory": [
+        [
+          0.5,
+          0.0,
+          2.0
+        ],
+        [
+          0.5,
+          0.8,
+          2.0
+        ],
+        [
+          0.5,
+          0.0,
+          2.0
+        ],
+        [
+          0.5,
+          0.8,
+          2.0
+        ],
+        [
+          0.5,
+          0.0,
+          2.0
+        ],
+        [
+          0.5,
+          0.8,
+          2.0
+        ],
+        [
+          0.5,
+          0.0,
+          3.0
+        ]
+      ],
+      "initial_pose": [
+        2.5,
+        1.8,
+        0.0
+      ],
+      "wheel_slip_window": null,
+      "camera_failure_window": null,
+      "imu_drift_window": [
+        7.0,
+        12.0
+      ],
+      "ultrasonic_fault_window": [
+        3.0,
+        8.0
+      ],
+      "fault_slip_prob": 0.25,
+      "fault_lighting": 0.1,
+      "fault_occlusion": 0.8,
+      "fault_reflection_prob": 0.6,
+      "duration_s": 15.0,
+      "base_condition": {
+        "name": "moderate",
+        "slip_prob": 0.08,
+        "encoder_noise_std": 0.01,
+        "drift_step_prob": 0.1,
+        "reflection_prob": 0.12,
+        "lighting_range": [
+          0.5,
+          0.85
+        ],
+        "occlusion_range": [
+          0.05,
+          0.3
+        ]
+      }
+    }
+  },
+  "method_labels": {
+    "dead_reckoning": "Dead Reckoning",
+    "ekf": "Standard EKF",
+    "adaptive_ekf": "Adaptive EKF",
+    "ml_adaptive": "ML Adaptive Fusion",
+    "ekf_gated": "EKF + 99% innovation gate (ablation)"
+  }
+}
